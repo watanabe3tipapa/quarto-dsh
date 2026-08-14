@@ -31,7 +31,7 @@ text
 
 ### 未知のチャンクオプション
 
-````markdown
+````text
 ```{r}
 #| bogus-option: true
 1 + 1
