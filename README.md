@@ -1,17 +1,18 @@
 # quarto-dsh
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](https://github.com/watanabe3tipapa/quarto-dsh/releases)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-blue.svg)](https://watanabe3tipapa.github.io/quarto-dsh/)
+[![Issues](https://img.shields.io/github/issues/watanabe3tipapa/quarto-dsh.svg)](https://github.com/watanabe3tipapa/quarto-dsh/issues)
+[![Build](https://img.shields.io/github/actions/workflow/status/watanabe3tipapa/quarto-dsh/deploy.yml?label=build)](https://github.com/watanabe3tipapa/quarto-dsh/actions)
+
 **Quarto、自動化。正確に。**
 
 quarto-dsh は、Quarto の編集・レンダリングを「正確に・自動で」支えるハーネスです。[quarto-pe](https://github.com/watanabe3tipapa/quarto-pe)（Quarto の正確な設定・記法知識）と [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（「Everything is a Plugin」のエージェント基盤）の技術エッセンスを融合しました。
 
 実在キーだけを検証し、記法を検査し、レンダリングを自動化します。CLI / Web UI / LSP の 3 つの顔を持ちます。
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.1.0-blue.svg)](https://github.com/watanabe3tipapa/quarto-dsh/releases)
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-blue.svg)](https://watanabe3tipapa.github.io/quarto-dsh/)
-[![GitHub](https://img.shields.io/github/issues/watanabe3tipapa/quarto-dsh.svg)](https://github.com/watanabe3tipapa/quarto-dsh/issues)
-
-[日本語](README.md)
+[日本語](README.md) | [English](README_EN.md)
 
 ## コンセプト
 
@@ -137,6 +138,12 @@ src/
   ci/        GitHub Actions 設定生成
 ```
 
+## ドキュメント
+
+- [公開サイト（LP + チュートリアル）](https://watanabe3tipapa.github.io/quarto-dsh/) — インストール・lint / scan / render / project / chat / web / LSP / CI の使い方
+- [DEV-MEMO](DEV-MEMO.md) — 開発メモ
+- [CHANGELOG](CHANGELOG.md) — 変更履歴
+
 ## テスト
 
 ```sh
@@ -147,5 +154,9 @@ pnpm typecheck
 ## ライセンス
 
 MITライセンス — 詳細は [LICENSE](LICENSE) ファイルを参照してください。
+
+## 連絡先
+
+GitHub: [https://github.com/watanabe3tipapa/quarto-dsh](https://github.com/watanabe3tipapa/quarto-dsh)
 
 公開サイト: [https://watanabe3tipapa.github.io/quarto-dsh/](https://watanabe3tipapa.github.io/quarto-dsh/)
