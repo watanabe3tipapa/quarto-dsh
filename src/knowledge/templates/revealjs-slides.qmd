@@ -1,0 +1,28 @@
+---
+title: "研究発表タイトル"
+author: "浦島太郎"
+date: "2025-01-15"
+
+format:
+  revealjs:
+    theme: simple
+    transition: slide
+    slide-number: c/t
+    code-fold: true
+    embed-resources: true
+---
+
+## スライド 1
+
+発表の導入。
+
+## スライド 2
+
+```{r}
+#| echo: true
+plot(rnorm(100), col = "steelblue", main = "スライドの図")
+```
+
+## スライド 3
+
+まとめ。

@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "source": "watanabe3tipapa/quarto-pe content3.qmd / reference.qmd (frozen 2026-08-14)",
+  "templates": [
+    {
+      "id": "academic-paper",
+      "name": "学術論文 (HTML + PDF)",
+      "description": "HTML + PDF 同時出力、目次・節番号・コード折りたたみ",
+      "files": ["academic-paper.qmd"]
+    },
+    {
+      "id": "website-blog",
+      "name": "ブログサイト",
+      "description": "website + navbar + 検索 + OGP の設定例",
+      "files": ["website-blog/_quarto.yml", "website-blog/index.qmd"]
+    },
+    {
+      "id": "revealjs-slides",
+      "name": "スライド発表 (Reveal.js)",
+      "description": "revealjs 形式のスライド",
+      "files": ["revealjs-slides.qmd"]
+    },
+    {
+      "id": "parameterized-report",
+      "name": "パラメータ化レポート",
+      "description": "params を使った動的レポート",
+      "files": ["parameterized-report.qmd"]
+    },
+    {
+      "id": "project-default",
+      "name": "基本プロジェクト設定",
+      "description": "project.type 別の _quarto.yml 雛形",
+      "files": ["project-default.yml"]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+---
+title: "パラメータ化レポート"
+format: html
+params:
+  n: 100
+  mean: 50
+  sd: 10
+---
+
+# パラメータ化レポート
+
+```{r}
+#| echo: true
+set.seed(1)
+x <- rnorm(params$n, mean = params$mean, sd = params$sd)
+summary(x)
+hist(x, col = "steelblue")
+```
+
+レンダリング時にパラメータを差し替えられます:
+
+```bash
+quarto render report.qmd -P n:500 -P mean:100
+```

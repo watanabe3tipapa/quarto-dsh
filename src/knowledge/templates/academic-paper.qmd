@@ -1,0 +1,47 @@
+---
+title: "機械学習による天気予測"
+author:
+  - name: 浦島太郎
+    affiliation: XYZ大学
+date: today
+bibliography: references.bib
+link-citations: true
+
+project:
+  type: default
+
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: true
+  pdf:
+    documentclass: article
+    geometry: margin=1in
+    number-sections: true
+    keep-tex: true
+
+execute:
+  echo: false
+  warning: false
+---
+
+# 序論
+
+ここに本文を書きます。`@fig-hist` のような相互参照が使えます。
+
+# 方法
+
+```{r}
+#| label: fig-hist
+#| fig-cap: "正規乱数の分布"
+hist(rnorm(100), col = "steelblue")
+```
+
+# 結果
+
+結果を記述します。
+
+# 参考文献
+
+Quarto は @key2024 のように引用できます。

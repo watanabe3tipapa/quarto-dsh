@@ -1,0 +1,150 @@
+---
+title: "quarto-dsh"
+description: |
+  Quarto 編集・レンダリング強化ハーネス。
+  Quarto の正確な知識（quarto-pe）とエージェント基盤（deepseek-harness）を融合。
+---
+
+::: {.hero}
+# Quarto 編集・レンダリングを「正確に・自動で」
+
+::: {.hero-tagline}
+`quarto-dsh` は **Quarto の実在キーだけを検証** し、**記法を検査**し、**レンダリングを自動化**するための CLI / Web UI / LSP ツールです。
+
+ネットに転がる誤った設定に惑わされず、公式仕様に基づく正確な設定だけを手元で確認できます。
+:::
+
+<a class="cta cta-primary" href="tutorial/install.qmd">始める →</a>
+<a class="cta" href="https://github.com/watanabe3tipapa/quarto-dsh">GitHub</a>
+:::
+
+::: {.no-brutal-box}
+## なぜ quarto-dsh か
+:::
+
+Quarto は高機能な一方、`_quarto.yml` のキーは `project` / `format` / `website` / `book` / `execute` などに散在し、Web 上の情報には実在しない記法や誤ったコマンドが混ざっています。
+
+`quarto-dsh` は [quarto-pe](https://github.com/watanabe3tipapa/quarto-pe)（Quarto の正確な設定・記法知識）と [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（プラグイン型エージェント基盤）の技術エッセンスを融合し、**正確さと自動化**を両立させました。
+
+::: {.no-brutal-box}
+## 機能
+:::
+
+::: {.grid}
+::: {.g-col-4}
+<div class="content-card">
+<span class="card-label">VALIDATE</span>
+### ✅ lint
+
+`_quarto.yml` と front matter を**実在キー**で検証。`project.type: blog` のような実在しない値も即座に指摘します。
+
+```bash
+quarto-dsh lint
+```
+</div>
+:::
+
+::: {.g-col-4}
+<div class="content-card">
+<span class="card-label">INSPECT</span>
+### 🔍 scan
+
+callout 型・チャンクオプション・相互参照・Div の開閉を `.qmd` ごとに検査します。
+
+```bash
+quarto-dsh scan index.qmd
+```
+</div>
+:::
+
+::: {.g-col-4}
+<div class="content-card">
+<span class="card-label">AUTOMATE</span>
+### 🚀 render
+
+`quarto render` / `preview` をエージェントや CI から実行。テンプレートからプロジェクト生成、GitHub Pages デプロイ設定の生成もできます。
+
+```bash
+quarto-dsh render
+quarto-dsh project website-blog my-blog
+quarto-dsh ci
+```
+</div>
+:::
+::::
+
+::: {.no-brutal-box}
+## 機能一覧
+:::
+
+| 機能 | 内容 |
+|------|------|
+| `quarto-dsh lint` | `_quarto.yml` / front matter を実在キーで検証 |
+| `quarto-dsh scan` | callout・チャンク・相互参照・Div の検査 |
+| `quarto-dsh render` | quarto render / preview 実行 |
+| `quarto-dsh project` | テンプレートからプロジェクト生成 |
+| `quarto-dsh ci` | GitHub Pages 自動デプロイ設定を生成 |
+| `quarto-dsh chat` | LLM エージェントで編集・検証を遂行 |
+| `quarto-dsh web` | ブラウザで lint / scan / render / chat |
+| `quarto-dsh-lsp` | エディタの補完・診断 |
+
+<span class="badge-nb badge-nb-pink">CLI</span>
+<span class="badge-nb badge-nb-yellow">Web UI</span>
+<span class="badge-nb badge-nb-blue">LSP</span>
+<span class="badge-nb badge-nb-lime">DeepSeek Agent</span>
+
+::: {.no-brutal-box}
+## 読み進める
+:::
+
+<div class="step-flow">
+<div class="step">
+<span class="step-num">STEP 1</span>
+### [インストール](tutorial/install.qmd)
+セットアップと動作確認。
+</div>
+<div class="step">
+<span class="step-num">STEP 2</span>
+### [lint / scan](tutorial/lint.qmd)
+設定を検証し、記法を検査。
+</div>
+<div class="step">
+<span class="step-num">STEP 3</span>
+### [render / project](tutorial/render.qmd)
+レンダリングを自動化し、プロジェクトを生成。
+</div>
+<div class="step">
+<span class="step-num">STEP 4</span>
+### [CI デプロイ](tutorial/ci.qmd)
+GitHub Pages で公開。
+</div>
+</div>
+
+::: {.no-brutal-box}
+## クイックスタート
+:::
+
+::: {.callout-tip}
+## 必要なもの
+
+- **Quarto** >= 1.3（`brew install quarto`）
+- **Node.js** >= 20
+- LLM エージェントを使う場合のみ **DEEPSEEK_API_KEY**
+:::
+
+```bash
+git clone https://github.com/watanabe3tipapa/quarto-dsh.git
+cd quarto-dsh
+pnpm install
+pnpm build
+
+quarto-dsh lint          # 設定の検証（実在キーかどうか）
+quarto-dsh scan index.qmd
+quarto-dsh render        # レンダリング
+```
+
+::: {.callout-note}
+## 正確さへのこだわり
+
+`project.type` は実在値のみ（default / website / book / manuscript）。旧 quarto-pe にあった誤記（article / blog / presentation）や実在しないコマンド（`quarto check project` / `quarto config` など）は収録していません。
+:::

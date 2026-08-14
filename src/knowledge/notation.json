@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "source": "watanabe3tipapa/quarto-pe notation.qmd (frozen 2026-08-14)",
+  "notations": [
+    { "name": "見出し", "syntax": "## H2", "description": "# の数でレベル (H1〜H6)", "category": "basic" },
+    { "name": "強調", "syntax": "**太字** / *斜体* / ~~打消し~~", "description": "", "category": "basic" },
+    { "name": "インラインコード", "syntax": "`code`", "description": "", "category": "basic" },
+    { "name": "コードブロック", "syntax": "```lang", "description": "言語指定可", "category": "code" },
+    { "name": "コードチャンク", "syntax": "```{r}", "description": "実行されるコードチャンク", "category": "code" },
+    { "name": "表示用コード", "syntax": "```{{r}}", "description": "二重波括弧で表示のみ (実行されない)", "category": "code" },
+    { "name": "インラインコード (動的值)", "syntax": "`r 式`", "description": "実行結果が埋め込まれる", "category": "code" },
+    { "name": "Div", "syntax": "::: {.custom-class}", "description": "ブロック要素にクラス付与", "category": "layout" },
+    { "name": "Callout", "syntax": ":::{.callout-tip}", "description": "note/warning/important/tip/caution", "category": "layout" },
+    { "name": "タブセット", "syntax": ":::{.panel-tabset}", "description": "## でタブ", "category": "layout" },
+    { "name": "グリッド", "syntax": ":::{.g-col-6}", "description": "12分割カラム (.grid で囲む)", "category": "layout" },
+    { "name": "図参照", "syntax": "@fig-xxx", "description": "チャンクで #| label: fig-xxx", "category": "crossref" },
+    { "name": "表参照", "syntax": "@tbl-xxx", "description": "表に {#tbl-xxx}", "category": "crossref" },
+    { "name": "節参照", "syntax": "@sec-xxx", "description": "見出しに {#sec-xxx}", "category": "crossref" },
+    { "name": "数式参照", "syntax": "@eq-xxx", "description": "数式に {#eq-xxx}", "category": "crossref" },
+    { "name": "コード参照", "syntax": "@lst-xxx", "description": "コードに {#lst-xxx}", "category": "crossref" },
+    { "name": "インライン数式", "syntax": "$E = mc^2$", "description": "", "category": "math" },
+    { "name": "ブロック数式", "syntax": "$$...$$", "description": "ラベル付与: $$...$$ {#eq-xxx}", "category": "math" },
+    { "name": "変数参照", "syntax": "{{< var name >}}", "description": "_quarto.yml の vars: を参照", "category": "shortcode" },
+    { "name": "引用", "syntax": "> 文", "description": "ブロッククォート", "category": "basic" },
+    { "name": "脚注", "syntax": "テキスト[^1] / [^1]: 内容", "description": "", "category": "basic" },
+    { "name": "水平線", "syntax": "---", "description": "", "category": "basic" }
+  ],
+  "callouts": ["note", "warning", "important", "tip", "caution"],
+  "crossReferences": {
+    "figure": { "label": "fig", "assign": "#| label: fig-xxx", "ref": "@fig-xxx" },
+    "table": { "label": "tbl", "assign": "{#tbl-xxx}", "ref": "@tbl-xxx" },
+    "section": { "label": "sec", "assign": "{#sec-xxx}", "ref": "@sec-xxx" },
+    "equation": { "label": "eq", "assign": "{#eq-xxx}", "ref": "@eq-xxx" },
+    "code": { "label": "lst", "assign": "{#lst-xxx}", "ref": "@lst-xxx" }
+  },
+  "layoutClasses": ["grid", "g-col-6", "panel-tabset"],
+  "latexMath": {
+    "inline": "$...$",
+    "block": "$$...$$",
+    "label": "$$...$$ {#eq-xxx}"
+  }
+}

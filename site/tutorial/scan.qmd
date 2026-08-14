@@ -1,0 +1,80 @@
+---
+title: "scan — 記法の検査"
+description: ".qmd の callout・チャンクオプション・相互参照・Div を検査する"
+---
+
+## 概要
+
+`quarto-dsh scan` は `.qmd` 本文の記法を検査します。callout 型・チャンクオプション・相互参照・Div の開閉・コードブロックの閉じ忘れを検出します。
+
+## 使い方
+
+```bash
+quarto-dsh scan <file.qmd> [dir]
+```
+
+## 検出できる問題
+
+### 未知の callout 型
+
+```markdown
+::: {.callout-bogus}
+text
+:::
+```
+
+```text
+[error] index.qmd:line 1 — 未知の callout 型: 'callout-bogus' (有効: note, warning, important, tip, caution)
+```
+
+実在する callout は `note` / `warning` / `important` / `tip` / `caution` の 5 種類です。
+
+### 未知のチャンクオプション
+
+````markdown
+```{r}
+#| bogus-option: true
+1 + 1
+```
+````
+
+```text
+[warning] index.qmd:line 2 — 未知のチャンクオプション: '#| bogus'
+```
+
+### 未定義の相互参照
+
+```markdown
+@fig-dist に分布を示します。
+```
+
+`#| label: fig-dist` が無い場合に警告します。
+
+### Div の開閉
+
+```markdown
+::: {.callout-note}
+text
+:::
+```
+
+`:::` が閉じられていない場合、エラーとして検出します。
+
+## 出力
+
+問題がなければ次のように表示されます。
+
+```text
+OK: 問題はありません。
+```
+
+::: {.callout-tip}
+## エディタ連携
+
+`quarto-dsh-lsp` をエディタに登録すると、保存時に自動で診断が表示されます。詳しくは [LSP](lsp.qmd) を参照してください。
+:::
+
+## 関連
+
+- [lint（設定検証）](lint.qmd)
+- [LSP（エディタ連携）](lsp.qmd)

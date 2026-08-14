@@ -1,0 +1,24 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "データサイエンス日記"
+  description: "Python と R によるデータ分析メモ"
+  site-url: "https://example.com"
+  navbar:
+    background: dark
+    left:
+      - href: index.qmd
+        text: Home
+    right:
+      - icon: github
+        href: https://github.com/username
+      - icon: rss
+        href: index.xml
+  open-graph: true
+
+format:
+  html:
+    theme: cosmo
+    code-fold: true

@@ -1,0 +1,10 @@
+---
+title: "ブログ"
+listing:
+  contents: posts
+  type: default
+  sort: "date desc"
+  feed: true
+---
+
+ブログのトップページ。`posts/` ディレクトリの記事が一覧表示されます。

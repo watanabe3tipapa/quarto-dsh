@@ -1,0 +1,39 @@
+{
+  "name": "quarto-dsh",
+  "version": "0.1.0",
+  "description": "Quarto editing and rendering enhancement harness (quarto-pe knowledge x Cordis plugin architecture)",
+  "type": "module",
+  "private": true,
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "bin": {
+    "quarto-dsh": "./lib/cli/index.js",
+    "quarto-dsh-lsp": "./lib/lsp/index.js"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/copy-templates.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/cli/index.ts",
+    "extract-knowledge": "tsx scripts/extract-quarto-pe.ts"
+  },
+  "dependencies": {
+    "@cordisjs/core": "^3.18.1",
+    "cosmokit": "^1.6.2",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

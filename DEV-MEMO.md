@@ -1,0 +1,89 @@
+# DEV-MEMO
+
+quarto-dsh 開発メモ。
+
+## 方針
+
+- quarto-pe と deepseek-harness の技術エッセンスを融合した、Quarto 編集・レンダリング強化ツール。
+- deepseek-harness のモノレポは採用せず、プラグインアーキテクチャの思想のみ借用。
+- プラグイン基盤は実物の Cordis を npm 依存として使用。
+- LLM は DeepSeek 固定アダプタ。
+- 知識層（YAMLキー辞書・記法辞書・テンプレート）は quarto-pe から取り込み・凍結し、独立管理する。
+- インターフェースは CLI / Web UI / LSP すべてを実装。
+
+## 実装ログ
+
+### 2026-08-14
+
+- PLAN.md を削除し、本 DEV-MEMO.md を新規作成。
+- Phase 1 完了:
+  - `package.json` / `tsconfig.json` 初期化。pnpm + TypeScript(ESM, strict)。
+  - 依存: `@cordisjs/core@3.18.1`(プラグイン基盤), `cosmokit`。dev: `typescript`, `tsx`, `vitest`。
+  - `src/core/brand.ts` — ブランド型(`SessionId`, `ToolId`)。
+  - `src/core/session.ts` — append-only セッションログ(JSONL永続化・フォーク・復元)。
+  - `src/core/llm.ts` — `LlmService` 能力シーム(抽象Service, `ctx.llm`)。
+  - `src/core/shell.ts` — `ShellService` 能力シーム(抽象Service, `ctx.shell`)。
+  - `src/core/tools.ts` — `ToolRegistry`(能力シーム `ctx.tools`) + `tools/pre-execute` / `tools/post-execute` イベント宣言。
+  - `src/core/context.ts` — `AppContext`(llm / shell / tools / sessions を型付き公開)。
+  - `src/core/boot.ts` — `core` プラグイン(サービス初期化) + `bootProfile`(profile合成)。
+  - `tests/session.test.ts` — セッションログの追加・フォーク・復元を検証(3 passed)。
+  - `pnpm typecheck` / `pnpm test` 通過。
+
+次: Phase 2(知識層 辞書JSON生成)。
+
+### Phase 2 完了
+
+- `src/knowledge/yaml-keys.json` — `_quarto.yml` 実在キー辞書(topLevel / commonMetadata / formats / execute / chunkOptions / commands / projectTypes / calloutTypes)。quarto-pe reference.qmd を基に凍結。
+  - `project.type` は実在値のみ(default/website/book/manuscript)。誤記(article/blog/presentation)は収録しない。
+- `src/knowledge/notation.json` — Q markdown 記法辞書(22記法, callouts, crossReferences, layoutClasses, latexMath)。
+- `src/knowledge/templates/` — テンプレート集(academic-paper / website-blog / revealjs-slides / parameterized-report / project-default)。
+- `src/knowledge/index.ts` — 知識ベースローダ + 検証ヘルパ(isKnownTopLevelKey 等)。JSON import は `with { type: 'json' }`。
+- `scripts/extract-quarto-pe.ts` — 出典ソース取得スクリプト(provenance 管理)。
+- `tests/knowledge.test.ts` — キー検証・凍結値の妥当性を検証(4 passed)。
+- `pnpm build` で JSON が lib/ にコピーされることを確認。
+
+次: Phase 3(DeepSeekアダプタ + shell + ツール4種)。
+
+### Phase 3 完了
+
+- `src/llm/deepseek.ts` — DeepSeek `chat/completions` ストリーミングアダプタ。tool_calls の引数を index 単位で累積し、finish 時に確定。`DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL` 対応。
+- `src/shell/local.ts` — ローカルシェル(`LocalShell`)で quarto CLI を spawn。
+- `src/tools/validate.ts` — `_quarto.yml` / front matter の実在キー検証。enum 値・未知キー・YAML パースエラーを検出。
+- `src/tools/quarto-render.ts` — `quarto render` / `quarto preview` 実行。
+- `src/tools/quarto-lint.ts` — 辞書を使った YAML 検証 + qmd front matter スキャン。
+- `src/tools/quarto-scan.ts` — callout 型・チャンクオプション・相互参照・Div 開閉の検査。
+- `src/tools/quarto-project.ts` — テンプレートからのスキャフォールド(`resolve` で絶対パス修正済み)。
+- `src/core/agent.ts` — step/turn 型エージェントループ。`agent/step` / `agent/tool` をセッションログへ記録。
+- `src/llm/plugin.ts` / `src/shell/plugin.ts` — サービスを `ctx.set` で登録するプラグイン。
+- `src/app.ts` — `createApp()` で core/shell/tools/llm を一括配線。`buildSystemPrompt()` が知識を注入。
+- **重要**: Cordis の Service は `new Service(ctx)` だけでは `ctx.<name>` に登録されない。`ctx.set('name', instance)` が必須。
+- テスト: validate(7) / tools(5) 追加。
+
+### Phase 4 完了
+
+- `src/cli/index.ts` — `quarto-dsh lint/scan/render/project/ci/chat/web/list-templates/help`。`--port` 対応。
+- `src/web/index.ts` — ゼロ依存 Node HTTP サーバー + 単一 HTML UI。`/api/lint|scan|render|preview|chat`。
+- `src/lsp/index.ts` — stdio ミニマル LSP。Content-Length ヘッダー解析、completionProvider(YAMLキー/記法)、didOpen/didChange → publishDiagnostics。openDocs で文書状態を管理。
+- 動作確認: CLI lint/scan/project、web(lint API)、LSP(initialize / completion / diagnostics)。
+
+### Phase 5 完了
+
+- `src/knowledge/templates/ci/` — GitHub Pages 自動デプロイ用ワークフロー(GitHub Actions)テンプレート。
+- `src/ci/gh-actions.ts` — `scaffoldCi()` が `.github/workflows/deploy.yml` を生成。CLI の `quarto-dsh ci` から呼出。
+- `package.json` — `bin` に `quarto-dsh` / `quarto-dsh-lsp` を登録。`build` は `tsc && node scripts/copy-templates.mjs`(テンプレートを lib へコピー)。
+- `README.md` / `CHANGELOG.md` 作成。
+- 最終確認: `pnpm test` 19 passed / `pnpm typecheck` 通過 / `pnpm build` 成功 / ビルド済み CLI で lint・ci 動作確認。
+
+### 完了
+
+全フェーズ(1〜5)完了。クリーンアップ・追加機能は今後追録する。
+
+### 2026-08-14 追加: サイト公開準備
+
+- `site/` を追加 — LP(`index.qmd`) + チュートリアル9ページ(`tutorial/install|lint|scan|project|render|chat|web|lsp|ci.qmd`)。Neo-brutalism テーマ(`site/theme.scss` + `site/styles.css`、quarto-pe の思想を拝借)。
+- `src/ci/gh-actions.ts` — `scaffoldCi(cwd, { projectDir })` に `--dir` 対応を追加。テンプレートに `{{RENDER_TARGET}}` / `{{SITE_PATH}}` トークンを導入し置換。
+- `src/cli/index.ts` — `parseArgs` が `--flag value` のスペース区切り値を取るよう修正(従来は `--dir site` が `flags.dir=true` 化していた)。`ci` コマンドに `--dir` フラグ追加。
+- `.github/workflows/deploy.yml` — `quarto-dsh ci --dir site` で生成。`quarto render site` → `site/_site` を Pages へ upload。
+- `quarto render site` 検証OK(scan.qmd のインラインコード内 `:::` 起因の fenced div 警告を表現修正で解消)。
+- `README.md` — quarto-pe 様式で書き直し(バッジ / コンセプト表 / v0.1.0)。
+- テスト: 19 passed(変更なし) / typecheck / build 通過。

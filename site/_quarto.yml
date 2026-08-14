@@ -1,0 +1,51 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "quarto-dsh"
+  description: "Quarto 編集・レンダリング強化ハーネス — Quarto の実在キー検証・記法検査・レンダリング自動化"
+  site-url: "https://watanabe3tipapa.github.io/quarto-dsh/"
+  open-graph: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: チュートリアル
+        menu:
+          - href: tutorial/install.qmd
+            text: インストール
+          - href: tutorial/lint.qmd
+            text: lint（設定検証）
+          - href: tutorial/scan.qmd
+            text: scan（記法検査）
+          - href: tutorial/project.qmd
+            text: project（生成）
+          - href: tutorial/render.qmd
+            text: render（自動化）
+          - href: tutorial/chat.qmd
+            text: chat（LLM）
+          - href: tutorial/web.qmd
+            text: Web UI
+          - href: tutorial/lsp.qmd
+            text: LSP
+          - href: tutorial/ci.qmd
+            text: CI デプロイ
+    right:
+      - href: https://github.com/watanabe3tipapa/quarto-dsh
+        text: GitHub
+        icon: github
+  page-footer:
+    left: "© 2026 watanabe3tipapa"
+    center: "Built with Quarto + quarto-dsh — Neo-brutalism"
+
+format:
+  html:
+    theme:
+      - cosmo
+      - theme.scss
+    css: styles.css
+    toc: true
+    toc-depth: 2
+    code-fold: show
+    highlight-style: github

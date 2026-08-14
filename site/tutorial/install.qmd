@@ -1,0 +1,60 @@
+---
+title: "インストール"
+description: "quarto-dsh のインストールとセットアップ"
+---
+
+## 必要なもの
+
+| ツール | バージョン | 確認コマンド |
+|--------|-----------|--------------|
+| [Quarto](https://quarto.org/) | >= 1.3 | `quarto --version` |
+| Node.js | >= 20 | `node --version` |
+| pnpm | 任意 | `pnpm --version` |
+
+::: {.callout-note}
+## Quarto のインストール（macOS）
+
+`brew install quarto` で導入できます。他の OS は [Quarto 公式](https://quarto.org/docs/get-started/) を参照してください。
+:::
+
+## リポジトリを取得する
+
+```bash
+git clone https://github.com/watanabe3tipapa/quarto-dsh.git
+cd quarto-dsh
+```
+
+## 依存関係とビルド
+
+```bash
+pnpm install
+pnpm build        # TypeScript ビルド + テンプレートコピー
+```
+
+## 動作確認
+
+```bash
+# テンプレート一覧
+pnpm exec tsx src/cli/index.ts list-templates
+
+# ヘルプ
+pnpm exec tsx src/cli/index.ts help
+```
+
+::: {.callout-tip}
+## ビルド済みの CLI
+
+`pnpm build` 後は `lib/` 以下にコンパイルされるため、`node lib/cli/index.js` でも実行できます。npm の `bin` に登録済みです（`quarto-dsh` / `quarto-dsh-lsp`）。
+:::
+
+## テスト
+
+```bash
+pnpm test        # vitest（19 tests）
+pnpm typecheck
+```
+
+## 次のステップ
+
+- [lint（設定検証）](lint.qmd) — `_quarto.yml` を実在キーで検証
+- [scan（記法検査）](scan.qmd) — `.qmd` の記法を検査

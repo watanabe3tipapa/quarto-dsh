@@ -1,0 +1,285 @@
+{
+  "version": 1,
+  "source": "watanabe3tipapa/quarto-pe reference.qmd (frozen 2026-08-14)",
+  "topLevel": {
+    "project": {
+      "type": "object",
+      "description": "プロジェクトの種類・レンダリング対象・出力先",
+      "children": {
+        "type": {
+          "type": "enum",
+          "values": ["default", "website", "book", "manuscript"],
+          "description": "プロジェクト種別"
+        },
+        "output-dir": {
+          "type": "string",
+          "description": "出力ディレクトリ"
+        },
+        "render": {
+          "type": "array",
+          "description": "レンダリング対象 (glob、! で始まると除外)"
+        },
+        "execute-dir": {
+          "type": "enum",
+          "values": ["file", "project"],
+          "description": "計算の作業ディレクトリ"
+        },
+        "resources": {
+          "type": "array",
+          "description": "出力にコピーするリソース"
+        },
+        "pre-render": {
+          "type": "string",
+          "description": "レンダリング前スクリプト"
+        },
+        "post-render": {
+          "type": "string",
+          "description": "レンダリング後スクリプト"
+        },
+        "preview": {
+          "type": "object",
+          "description": "プレビュー設定",
+          "children": {
+            "port": { "type": "integer", "description": "プレビューポート" },
+            "browser": { "type": "boolean", "description": "ブラウザ自動起動" }
+          }
+        }
+      }
+    },
+    "website": {
+      "type": "object",
+      "description": "サイトのナビ・SEO・検索",
+      "children": {
+        "title": { "type": "string", "description": "サイトタイトル" },
+        "description": { "type": "string", "description": "サイトの説明" },
+        "site-url": { "type": "string", "description": "サイトURL (feed 生成に必須)" },
+        "image": { "type": "string", "description": "SNS カード用サムネイル" },
+        "favicon": { "type": "string", "description": "ファビコン" },
+        "open-graph": { "type": "boolean", "description": "OGP メタタグ" },
+        "twitter-card": {
+          "type": "object",
+          "children": { "creator": { "type": "string", "description": "@username" } }
+        },
+        "search": {
+          "type": "any",
+          "description": "検索 (true または {location, type})",
+          "children": {
+            "location": { "type": "enum", "values": ["navbar", "sidebar"] },
+            "type": { "type": "enum", "values": ["overlay", "textbox"] }
+          }
+        },
+        "page-navigation": { "type": "boolean", "description": "前後記事リンク" },
+        "back-to-top-navigation": { "type": "boolean", "description": "トップへ戻るリンク" },
+        "google-analytics": { "type": "string", "description": "GA 測定ID" },
+        "repo-url": { "type": "string", "description": "リポジトリURL" },
+        "repo-actions": { "type": "array", "description": "例: [edit, issue]" },
+        "navbar": {
+          "type": "object",
+          "children": {
+            "aria-label": { "type": "string" },
+            "background": { "type": "string" },
+            "search": { "type": "boolean" },
+            "pinned": { "type": "boolean" },
+            "left": { "type": "array" },
+            "right": { "type": "array" }
+          }
+        },
+        "sidebar": {
+          "type": "object",
+          "children": {
+            "title": { "type": "string" },
+            "style": { "type": "enum", "values": ["docked", "floating"] },
+            "contents": { "type": "array" }
+          }
+        },
+        "page-footer": {
+          "type": "object",
+          "children": {
+            "left": { "type": "string" },
+            "center": { "type": "string" },
+            "right": { "type": "array" }
+          }
+        }
+      }
+    },
+    "book": {
+      "type": "object",
+      "description": "書籍の章構成・目次",
+      "children": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "author": { "type": "any" },
+        "date": { "type": "any" },
+        "cover-image": { "type": "string" },
+        "downloads": { "type": "array", "description": "例: [pdf, epub]" },
+        "sharing": { "type": "array", "description": "例: [twitter, facebook]" },
+        "chapters": { "type": "array", "description": "章構成 (part/appendix も可)" }
+      }
+    },
+    "format": {
+      "type": "object",
+      "description": "出力形式ごとの詳細設定",
+      "children": {
+        "html": { "type": "object", "description": "HTML 出力", "children": {} },
+        "pdf": { "type": "object", "description": "PDF 出力", "children": {} },
+        "docx": { "type": "object", "description": "Word 出力", "children": {} },
+        "pptx": { "type": "object", "description": "PowerPoint 出力", "children": {} },
+        "revealjs": { "type": "object", "description": "Reveal.js スライド", "children": {} }
+      }
+    },
+    "execute": {
+      "type": "object",
+      "description": "コード実行のデフォルト",
+      "children": {}
+    },
+    "vars": {
+      "type": "object",
+      "description": "本文で使える変数 ({{< var name >}})"
+    },
+    "filters": {
+      "type": "array",
+      "description": "Lua フィルター追加"
+    },
+    "bibliography": {
+      "type": "string",
+      "description": "文献ファイル"
+    },
+    "csl": {
+      "type": "string",
+      "description": "引用スタイル (例: apa.csl)"
+    },
+    "link-citations": {
+      "type": "boolean",
+      "description": "引用をリンク化"
+    },
+    "citation-location": {
+      "type": "string",
+      "description": "引用表示位置 (例: margin)"
+    },
+    "profile": {
+      "type": "object",
+      "description": "環境別の条件付き設定",
+      "children": {
+        "default": { "type": "string", "description": "デフォルトプロファイル" }
+      }
+    },
+    "listing": {
+      "type": "object",
+      "description": "記事一覧 (ブログは website + listing で実現)",
+      "children": {
+        "contents": { "type": "string", "description": "一覧対象ディレクトリ" },
+        "type": { "type": "enum", "values": ["default", "grid", "table", "custom"] },
+        "sort": { "type": "string", "description": "例: \"date desc\"" },
+        "feed": { "type": "boolean" },
+        "grid-columns": { "type": "integer" }
+      }
+    },
+    "params": {
+      "type": "object",
+      "description": "パラメータ化レポート用"
+    },
+    "editor": {
+      "type": "string",
+      "description": "エディタモード (visual/source)"
+    }
+  },
+  "commonMetadata": {
+    "title": { "type": "string", "description": "タイトル" },
+    "subtitle": { "type": "string", "description": "サブタイトル" },
+    "author": { "type": "any", "description": "著者 (name/orcid/affiliation の配列も可)" },
+    "date": { "type": "any", "description": "today / last-modified / \"YYYY-MM-DD\"" },
+    "lang": { "type": "string", "description": "言語 (ja, en など)" },
+    "description": { "type": "string", "description": "概要説明文" },
+    "keywords": { "type": "array", "description": "キーワード" },
+    "abstract": { "type": "string", "description": "アブストラクト" },
+    "toc": { "type": "boolean", "description": "目次表示" },
+    "number-sections": { "type": "boolean", "description": "節番号" }
+  },
+  "formats": {
+    "html": {
+      "theme": { "type": "any", "description": "単一テーマ / [light, dark] / [base, custom.scss]" },
+      "css": { "type": "string", "description": "追加 CSS" },
+      "toc": { "type": "boolean" },
+      "toc-depth": { "type": "integer" },
+      "toc-location": { "type": "enum", "values": ["left", "right"] },
+      "number-sections": { "type": "boolean" },
+      "code-fold": { "type": "boolean" },
+      "code-tools": { "type": "boolean" },
+      "code-link": { "type": "boolean" },
+      "code-copy": { "type": "boolean" },
+      "highlight-style": { "type": "string" },
+      "html-math-method": { "type": "enum", "values": ["katex", "mathjax"] },
+      "page-layout": { "type": "enum", "values": ["full", "article", "custom"] },
+      "lang": { "type": "string" },
+      "embed-resources": { "type": "boolean", "description": "単一 HTML に埋め込み" },
+      "output-file": { "type": "string" }
+    },
+    "pdf": {
+      "documentclass": { "type": "enum", "values": ["article", "report", "book", "memoir"] },
+      "classoption": { "type": "array", "description": "例: [oneside, draft]" },
+      "geometry": { "type": "string", "description": "例: \"margin=1in\"" },
+      "fontsize": { "type": "string", "description": "例: 11pt" },
+      "mainfont": { "type": "string" },
+      "sansfont": { "type": "string" },
+      "monofont": { "type": "string" },
+      "number-sections": { "type": "boolean" },
+      "keep-tex": { "type": "boolean", "description": ".tex を残す" },
+      "include-in-header": { "type": "string" },
+      "toc": { "type": "boolean" }
+    },
+    "docx": {
+      "reference-doc": { "type": "string", "description": "Word テンプレート" },
+      "toc": { "type": "boolean" }
+    },
+    "pptx": {
+      "reference-doc": { "type": "string", "description": "PowerPoint テンプレート" }
+    },
+    "revealjs": {
+      "theme": { "type": "string" },
+      "transition": { "type": "string" },
+      "slide-number": { "type": "string", "description": "例: c/t" },
+      "code-fold": { "type": "boolean" },
+      "embed-resources": { "type": "boolean" }
+    }
+  },
+  "execute": {
+    "echo": { "type": "boolean", "description": "コード表示" },
+    "eval": { "type": "boolean", "description": "実行するか" },
+    "include": { "type": "boolean", "description": "出力を含めるか" },
+    "warning": { "type": "boolean", "description": "警告表示" },
+    "message": { "type": "boolean", "description": "メッセージ表示" },
+    "error": { "type": "boolean", "description": "エラー時の挙動" },
+    "cache": { "type": "boolean", "description": "結果をキャッシュ" },
+    "freeze": { "type": "any", "description": "true / auto / false" },
+    "fig-width": { "type": "number", "description": "図の幅 (インチ)" },
+    "fig-height": { "type": "number", "description": "図の高さ (インチ)" },
+    "fig-cap": { "type": "string", "description": "図のキャプション" },
+    "fig-align": { "type": "string", "description": "図の配置" }
+  },
+  "chunkOptions": [
+    "echo", "eval", "include", "warning", "message", "error", "cache", "freeze",
+    "fig-cap", "fig-width", "fig-height", "fig-align", "label", "column", "out-width"
+  ],
+  "commands": {
+    "check": "quarto check",
+    "inspect": "quarto inspect <file>",
+    "render": "quarto render [target]",
+    "preview": "quarto preview",
+    "publish": "quarto publish gh-pages",
+    "create-project": "quarto create-project <dir>",
+    "create": "quarto create <file>.qmd --type <type>",
+    "add": "quarto add <extension>",
+    "use-template": "quarto use template",
+    "tools-list": "quarto tools list",
+    "render-debug": "quarto render --debug",
+    "render-profile": "quarto render --profile <name>",
+    "render-param": "quarto render <file>.qmd -P key:value"
+  },
+  "projectTypes": {
+    "default": "単一/複数ドキュメント",
+    "website": "静的ウェブサイト (_site)",
+    "book": "書籍 (_book)",
+    "manuscript": "論文原稿 (_manuscript)"
+  },
+  "calloutTypes": ["note", "warning", "important", "tip", "caution"]
+}
