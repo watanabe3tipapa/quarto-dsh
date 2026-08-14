@@ -34,6 +34,8 @@ website:
             text: LSP
           - href: tutorial/ci.qmd
             text: CI デプロイ
+          - href: tutorial/okf-seedling.qmd
+            text: okf-seedling 連携
     right:
       - href: https://github.com/watanabe3tipapa/quarto-dsh
         text: GitHub
