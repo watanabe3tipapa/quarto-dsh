@@ -87,3 +87,12 @@ quarto-dsh 開発メモ。
 - `quarto render site` 検証OK(scan.qmd のインラインコード内 `:::` 起因の fenced div 警告を表現修正で解消)。
 - `README.md` — quarto-pe 様式で書き直し(バッジ / コンセプト表 / v0.1.0)。
 - テスト: 19 passed(変更なし) / typecheck / build 通過。
+
+### 2026-08-14 追加: GitHub Pages 公開
+
+- git init(main) → コミット → `gh repo create watanabe3tipapa/quarto-dsh --public` → push。Pages を `build_type: workflow` で設定。
+- CI 失敗→修正の流れ:
+  1. scan.qmd の例示 R チャンク(`{r}`)が CI(Quarto 1.6.40)で実行され `rmarkdown` 不足で失敗。`site/_quarto.yml` に `execute.eval: false` を追加。
+  2. それでも失敗 → ネストした `{r}` チャンクを text フェンスへ → さらに `{r}` チャンク構造自体を排除(`#|` オプションのみの例示に)。
+  3. ワークフローの `version: '1.6.40'` 固定を削除(最新 Quarto を使用)。
+- デプロイ成功: https://watanabe3tipapa.github.io/quarto-dsh/ (LP) / tutorial/ci.html 等 200 確認。
