@@ -31,12 +31,11 @@ text
 
 ### 未知のチャンクオプション
 
-````text
-```{r}
+`{r}` チャンク内に未知の `#|` オプションが含まれる場合:
+
+```text
 #| bogus-option: true
-1 + 1
 ```
-````
 
 ```text
 [warning] index.qmd:line 2 — 未知のチャンクオプション: '#| bogus'
