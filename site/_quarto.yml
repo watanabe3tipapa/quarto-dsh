@@ -2,6 +2,9 @@ project:
   type: website
   output-dir: _site
 
+execute:
+  eval: false
+
 website:
   title: "quarto-dsh"
   description: "Quarto 編集・レンダリング強化ハーネス — Quarto の実在キー検証・記法検査・レンダリング自動化"
