@@ -38,6 +38,8 @@ website:
             text: okf-seedling 連携
           - href: tutorial/loop-engineering.qmd
             text: ループエンジニアリング
+          - href: tutorial/kimi3-harness.qmd
+            text: Kimi K3 × Harness 統合
     right:
       - href: https://github.com/watanabe3tipapa/quarto-dsh
         text: GitHub
