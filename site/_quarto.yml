@@ -40,6 +40,8 @@ website:
             text: ループエンジニアリング
           - href: tutorial/kimi3-harness.qmd
             text: Kimi K3 × Harness 統合
+          - href: tutorial/sakana-harness.qmd
+            text: Sakana AI × Harness 統合
     right:
       - href: https://github.com/watanabe3tipapa/quarto-dsh
         text: GitHub
