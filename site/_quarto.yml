@@ -34,6 +34,8 @@ website:
             text: LSP
           - href: tutorial/ci.qmd
             text: CI デプロイ
+      - text: 応用・連携
+        menu:
           - href: tutorial/okf-seedling.qmd
             text: okf-seedling 連携
           - href: tutorial/loop-engineering.qmd

@@ -96,3 +96,24 @@ quarto-dsh 開発メモ。
   2. それでも失敗 → ネストした `{r}` チャンクを text フェンスへ → さらに `{r}` チャンク構造自体を排除(`#|` オプションのみの例示に)。
   3. ワークフローの `version: '1.6.40'` 固定を削除(最新 Quarto を使用)。
 - デプロイ成功: https://watanabe3tipapa.github.io/quarto-dsh/ (LP) / tutorial/ci.html 等 200 確認。
+
+### 2026-08-15 追加: チュートリアル拡充とナビ再構成
+
+- チュートリアル3ページ追加（`site/tutorial/`）:
+  - `kimi3-harness.qmd` — Kimi K3 を Harness パイプラインから呼び出す手順。
+    - 裏付け調査で誤りを修正: ベースURL `api.kimi.ai`→`api.moonshot.ai/v1`(国際)、`kimi-3`→`kimi-k3`、`/v1/completions`→`/v1/chat/completions`、env は `MOONSHOT_API_KEY`。
+    - kimi-k3 は `temperature` 等が固定・非対応のため `reasoning_effort` / `max_completion_tokens` に置換。
+    - 根拠不明の記述(トークンローテーション1h/30日・60rpm)は削除。「応用のヒント」という位置づけを冒頭に明記。
+  - `sakana-harness.qmd` — Sakana AI(Fugu / Namazu)を Harness パイプラインから呼び出す手順。
+    - 公式仕様(console.sakana.ai): `api.sakana.ai/v1`・`fugu`/`fugu-ultra`/`sakana-namazu`・`reasoning.effort`・`SAKANA_API_KEY`。
+    - 料金・レートリミット等の数値は明記せず注記に留める。
+  - `mcp-to-quarto.qmd` — デジタル庁 administrative-procedures-mcp(apcli)と Quarto の統合。
+    - 公式仕様に基づき修正: apcli の CSV 出力は非公式 → **Parquet 直接読み込み方式**(`pl.read_parquet()`)を推奨。「別府県」→「別の府県」に言い換え。
+    - 初版レビューで課題を検出し修正:
+      - CI ワークフローが apcli リポジトリを取得していない不備 → `actions/checkout` で `admin-procedures/` に取得し `working-directory` + `ADMIN_PROCEDURES_DATA_DIR` 指定。
+      - `quarto-actions/publish@v2` の誤用(`path: _site` / 再レンダリング重複 / `_publish.yml`・`GITHUB_TOKEN` 欠落) → `configure-pages`+`upload-pages-artifact`+`deploy-pages` に変更(ci.qmd と整合)。
+      - ローカル時の2リポジトリ構成(ディレクトリ配置)とデータパス、`polars`/`altair` 依存を明記。
+- ナビ再構成(`site/_quarto.yml`): チュートリアルが15ページに達したため整理。
+  - Quarto navbar はサブメニュー(3階層)非対応(`"基本" menu: this menu does not support sub-menus`)を確認。
+  - 「チュートリアル」(基本9件) と「応用・連携」(5件) の**トップレベル2ドロップダウン**構成に変更。
+- 各ページ追加時に `quarto render site` で 15 ページ正常ビルドを確認。
