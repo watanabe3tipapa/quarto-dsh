@@ -36,6 +36,8 @@ website:
             text: CI デプロイ
           - href: tutorial/okf-seedling.qmd
             text: okf-seedling 連携
+          - href: tutorial/loop-engineering.qmd
+            text: ループエンジニアリング
     right:
       - href: https://github.com/watanabe3tipapa/quarto-dsh
         text: GitHub
