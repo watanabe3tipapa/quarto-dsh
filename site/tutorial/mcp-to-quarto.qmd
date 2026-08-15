@@ -42,6 +42,22 @@ apcli fetch procedures-survey-r6  # 調査結果データを配布元から取�
 
 ### MCP サーバーでデータ提供 → Quarto でレポート作成
 
+::: {.callout-tip}
+## ディレクトリ配置
+
+このシナリオでは **2 つのリポジトリ**を使います。次のような配置を想定し、以後のパスはこれに従います。
+
+```text
+work/
+├── administrative-procedures-mcp/   # apcli 本体（fetch で Parquet 生成）
+│   └── datasets/procedures-survey-r6/data.parquet
+└── my-report/                        # Quarto プロジェクト（レポート本体）
+    └── report.qmd
+```
+
+ローカルでは各々 `git clone` して、レポートの `*.qmd` からは `../administrative-procedures-mcp/datasets/...` の相対パスで Parquet を読み込みます（CI では `admin-procedures/` に配置されるため、`*.qmd` 内のパスは CI の構成に合わせて調整してください）。
+:::
+
 1. `administrative-procedures-mcp` をローカルまたはコンテナで起動し、行政手続データを HTTP/MCP エンドポイントで公開する。
 
 ```bash
@@ -64,7 +80,7 @@ apcli summarize procedures-survey-r6 -o result.html   # 自己完結型 HTML と
 #| echo: false
 import polars as pl
 
-df = pl.read_parquet("datasets/procedures-survey-r6/data.parquet")
+df = pl.read_parquet("../administrative-procedures-mcp/datasets/procedures-survey-r6/data.parquet")
 ```
 
 4. Quarto のコードチャンクで `polars` や `pandas` を使って追加分析・可視化を行い、表やグラフを文書に埋め込む。
@@ -86,13 +102,23 @@ alt.Chart(top.to_pandas()).mark_bar().encode(
 ).properties(title="所管府省庁ごとの手続件数（上位）")
 ```
 
+::: {.callout-note}
+コードチャンクを実行する場合は、`polars` と `altair`（および pandas）を環境にインストールしてください。
+
+```bash
+pip install polars pandas altair
+```
+:::
+
 ::: {.callout-tip}
 `apcli fetch` が生成する **Parquet** は `polars` / `pandas` で直接読み込めるため、CSV へ変換せずに Quarto へ渡すのが推奨です（`pl.read_parquet()` / `pd.read_parquet()`）。`apcli` 自体は HTML 出力（`--html` / `-o`）と標準出力を提供しており、CSV は入力側（`apcli add --csv` / `prepare_dataset.py --csv`）の形式です。
 :::
 
 ### 自動化パイプライン
 
-GitHub Actions で `apcli fetch` → `quarto render` → デプロイまでを自動化するジョブを作成できます。
+GitHub Actions で `apcli fetch` → `quarto render` → Pages デプロイまでを自動化するジョブを作成できます。
+
+ここでは **2 つのリポジトリ**を扱います。Quarto プロジェクト（レポート本体、以下「レポートリポジトリ」）と、`apcli` を含む administrative-procedures-mcp のクローンです。ワークフローでは後者を `admin-procedures/` サブディレクトリに取得します。
 
 ```yaml
 name: data-report
@@ -101,37 +127,64 @@ on:
     - cron: "0 3 * * 1"   # 毎週月曜 03:00 UTC
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Clone administrative-procedures-mcp
+        uses: actions/checkout@v4
+        with:
+          repository: digital-go-jp/administrative-procedures-mcp
+          path: admin-procedures
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Install apcli
+        working-directory: admin-procedures
         run: |
           pip install uv
           uv sync --extra excel --frozen
+
       - name: Fetch latest data
+        working-directory: admin-procedures
+        env:
+          ADMIN_PROCEDURES_DATA_DIR: ${{ github.workspace }}/admin-procedures
         run: apcli fetch procedures-survey-r6
+
       - name: Setup Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+
       - name: Render report
         run: quarto render
-      - name: Deploy to GitHub Pages
-        uses: quarto-dev/quarto-actions/publish@v2
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
-          target: gh-pages
           path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
 ```
 
-- 成果物は `_site/`（本サイトの `output-dir`）に出力されます。
-- 社内サーバへ配布する場合は、同じジョブで `rsync -avz _site/ user@host:/path/to/webroot` を実行しても構いません。
+- 成果物は `_site/`（本サイトの `output-dir`）に出力され、`upload-pages-artifact` → `deploy-pages` で **GitHub Pages** へ公開されます。デプロイ手順は [CI デプロイ](ci.qmd) と同じ構成です。
+- 社内サーバへ配布する場合は、レンダリング後に同じジョブで `rsync -avz _site/ user@host:/path/to/webroot` を実行しても構いません。
+- レポートが読む Parquet のパスは、`admin-procedures/datasets/procedures-survey-r6/data.parquet` を指すよう `*.qmd` 側を調整してください（後述のディレクトリ配置を参照）。
 
 ::: {.callout-note}
-`apcli` は `datasets/` の位置を環境変数 `ADMIN_PROCEDURES_DATA_DIR` で上書きできます（未設定時はリポジトリルートを自動検出）。CI 上でデータを別ディレクトリに置く場合は設定してください。
+`apcli` は `datasets/` の位置を環境変数 `ADMIN_PROCEDURES_DATA_DIR` で指定できます（未設定時はリポジトリルートを自動検出）。上の例では取得先を明示しています。
 :::
 
 ### インタラクティブ UI
