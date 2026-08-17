@@ -1,7 +1,7 @@
 # quarto-dsh
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.1.2-blue.svg)](https://github.com/watanabe3tipapa/quarto-dsh/releases)
+[![Version](https://img.shields.io/badge/version-v0.1.3-blue.svg)](https://github.com/watanabe3tipapa/quarto-dsh/releases)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-blue.svg)](https://watanabe3tipapa.github.io/quarto-dsh/)
 [![Issues](https://img.shields.io/github/issues/watanabe3tipapa/quarto-dsh.svg)](https://github.com/watanabe3tipapa/quarto-dsh/issues)
 [![Build](https://img.shields.io/github/actions/workflow/status/watanabe3tipapa/quarto-dsh/deploy.yml?label=build)](https://github.com/watanabe3tipapa/quarto-dsh/actions)

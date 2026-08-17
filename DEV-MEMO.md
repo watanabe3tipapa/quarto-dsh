@@ -117,3 +117,16 @@ quarto-dsh 開発メモ。
   - Quarto navbar はサブメニュー(3階層)非対応(`"基本" menu: this menu does not support sub-menus`)を確認。
   - 「チュートリアル」(基本9件) と「応用・連携」(5件) の**トップレベル2ドロップダウン**構成に変更。
 - 各ページ追加時に `quarto render site` で 15 ページ正常ビルドを確認。
+
+### 2026-08-17 追加: REPORT カテゴリーと kitesurf レポート
+
+- `site/report/kitesurf.qmd` を新規追加 — Cloudflare Kitesurf（ステートレス・サーバーレスブラウザ）の評価・考察レポート。
+  - `site/_quarto.yml` の navbar にトップレベル `REPORT` ドロップダウンを追加。
+  - `site/index.qmd` の LP に「レポート」セクション + kitesurf へのリンクカードを追加。
+  - 元のルート `kitesurf_report.html` は削除（スタンドアロン HTML は残さない）。
+- 裏取り作業: 数値を Cloudflare 公式情報で検証（3〜7倍のCPU/メモリ削減、235,000超のWPT合格、`browser=kitesurf`、video/WebGL/実TLS非対応、wall time 約1.7〜1.8倍遅い）。出典: docs/changelog/blog。
+- REPORT 運用規約（以降のレポート追加時の必須事項）:
+  1. 冒頭に `callout-note` で「評価・考察レポートであること、公式見解ではないこと、更新日時点」を明記。
+  2. 文末に「出典・更新情報」セクション（出典URL・更新日・検証状況）。
+  3. 事実（公式情報）と考察（著者の見解）を分節。脅威/リスク節は `callout-warning` で「考察＝シナリオ分析であり、非難・断定ではない」ことを明示。
+  4. 未検証の数値・主張は「要検証」と注記。

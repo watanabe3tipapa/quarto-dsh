@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [0.1.3] - 2026-08-17
+
+REPORT カテゴリーの新設と Cloudflare Kitesurf 評価レポートの追加。
+
+### Added
+- **REPORT カテゴリー**: ナビバーにトップレベル `REPORT` ドロップダウンを新設。`site/report/` 配下にレポートページを配置する運用を開始。
+- **`report/kitesurf.qmd`**: Cloudflare Kitesurf(ステートレス・サーバーレスブラウザ)の評価・考察レポート。主な特徴・LP 解析への活用手順・悪用可能性の考察・推奨対策を収録。LP(`index.qmd`)にもリンクカードを追加。
+- **REPORT 運用規約**を DEV-MEMO に追記(冒頭免責・出典更新情報セクション・事実と考察の分離・未検証数値の「要検証」注記)。
+
+### Changed
+- レポートの数値・仕様を Cloudflare 公式情報(公式 Docs / Blog / Changelog)で裏付け(3〜7 倍の CPU・メモリ削減、235,000 超の WPT 合格、`browser=kitesurf`、video/WebGL/実 TLS 非対応、wall time 約 1.7〜1.8 倍遅い)。
+- 「考察である」ことを冒頭の callout-note と脅威セクションの callout-warning で明示。
+
 ## [0.1.2] - 2026-08-15
 
 サイトのチュートリアル拡充とナビ再構成。
