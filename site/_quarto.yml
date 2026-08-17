@@ -46,6 +46,8 @@ website:
             text: Sakana AI × Harness 統合
           - href: tutorial/mcp-to-quarto.qmd
             text: MCP × Quarto（行政手続データ）
+          - href: tutorial/kitesurf-quarto.qmd
+            text: Kitesurf × Quarto 情報収集
       - text: REPORT
         menu:
           - href: report/kitesurf.qmd

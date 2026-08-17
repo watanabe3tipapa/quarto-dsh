@@ -130,3 +130,10 @@ quarto-dsh 開発メモ。
   2. 文末に「出典・更新情報」セクション（出典URL・更新日・検証状況）。
   3. 事実（公式情報）と考察（著者の見解）を分節。脅威/リスク節は `callout-warning` で「考察＝シナリオ分析であり、非難・断定ではない」ことを明示。
   4. 未検証の数値・主張は「要検証」と注記。
+
+### 2026-08-17 追加: Kitesurf × Quarto 情報収集の解説記事
+
+- `site/tutorial/kitesurf-quarto.qmd` を新規追加 —「応用・連携」メニューに `Kitesurf × Quarto 情報収集` として登録。
+  - 内容: Kitesurf（収集・抽出）→ quarto-dsh（検証・整形）→ Quarto（整理・公開）の情報収集ループ。Quick Actions（/content /markdown /screenshot）の curl 例、CDP / MCP 接続、`.qmd` 整形、lint/scan/chat、GitHub Actions schedule による定期収集の CI 例。
+  - 裏取りで発見した **公式ドキュメントの表記ゆれ** を記事内に明記: Kitesurf ドキュメントは `browser-run/` パス + `?browser=kitesurf`、Quick Actions API リファレンスは `browser-rendering/` パス（リネーム移行中と推察。404 時は他方を試す旨を記載）。
+  - バージョンは据え置き（v0.1.3、記事のみの追加）。
