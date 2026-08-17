@@ -186,6 +186,23 @@ quarto-dsh ci
 <span class="badge-nb badge-nb-lime">DeepSeek Agent</span>
 
 ::: {.no-brutal-box}
+## レポート
+:::
+
+::: {.grid}
+::: {.g-col-4}
+<div class="content-card">
+<span class="card-label">REPORT</span>
+### 🪁 kitesurf
+
+AI エージェント向けに設計されたステートレス・サーバーレスブラウザ **Cloudflare Kitesurf** の特性、LP 解析での活用法、そしてセキュリティ上のリスクを評価した考察レポート。
+
+<a class="cta" href="report/kitesurf.qmd">レポートを読む →</a>
+</div>
+:::
+:::
+
+::: {.no-brutal-box}
 ## 読み進める
 :::
 

@@ -46,6 +46,10 @@ website:
             text: Sakana AI × Harness 統合
           - href: tutorial/mcp-to-quarto.qmd
             text: MCP × Quarto（行政手続データ）
+      - text: REPORT
+        menu:
+          - href: report/kitesurf.qmd
+            text: Cloudflare Kitesurf 評価レポート
     right:
       - href: https://github.com/watanabe3tipapa/quarto-dsh
         text: GitHub
