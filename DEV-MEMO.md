@@ -137,3 +137,13 @@ quarto-dsh 開発メモ。
   - 内容: Kitesurf（収集・抽出）→ quarto-dsh（検証・整形）→ Quarto（整理・公開）の情報収集ループ。Quick Actions（/content /markdown /screenshot）の curl 例、CDP / MCP 接続、`.qmd` 整形、lint/scan/chat、GitHub Actions schedule による定期収集の CI 例。
   - 裏取りで発見した **公式ドキュメントの表記ゆれ** を記事内に明記: Kitesurf ドキュメントは `browser-run/` パス + `?browser=kitesurf`、Quick Actions API リファレンスは `browser-rendering/` パス（リネーム移行中と推察。404 時は他方を試す旨を記載）。
   - バージョンは据え置き（v0.1.3、記事のみの追加）。
+
+### 2026-08-17 追加: Brothers カテゴリーと v0.1.4
+
+- `site/brothers/` を新規追加 — 兄弟リポジトリ（quarto-pe / quarto-plus / quarto-dsh）の紹介カテゴリー。
+  - `index.qmd`: 三兄弟コンセプト（知る / 統合 / 自動化）・比較表・使い分け指針・補完関係。リンクカード 3 枚（KNOW / INTEGRATE / AUTOMATE）。
+  - `quarto-pe.qmd` / `quarto-plus.qmd` / `quarto-dsh.qmd`: 各ツールの概要・特徴・使い方・長所・短所・適用例。
+  - `_quarto.yml` にトップレベル `Brothers` ドロップダウンを追加。配置順は `応用・連携 → REPORT → Brothers → GitHub`（REPORT と Brothers を入れ替え）。
+  - LP `index.qmd` に「Brothers」セクション（カード 3 枚）を追加。
+- 情報の裏取り: quarto-pe（v0.4.0）・quarto-plus（v0.3.0・「調整中」）は GitHub の README を出典に概要・特徴・前提をまとめ、quarto-dsh は本リポジトリの実装・README を出典とした。
+- バージョン: v0.1.3 → **v0.1.4** にバンプ（package.json / README×2 / CHANGELOG）。Release 作成は別途。

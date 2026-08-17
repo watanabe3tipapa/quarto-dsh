@@ -52,6 +52,16 @@ website:
         menu:
           - href: report/kitesurf.qmd
             text: Cloudflare Kitesurf 評価レポート
+      - text: Brothers
+        menu:
+          - href: brothers/index.qmd
+            text: 三兄弟の紹介
+          - href: brothers/quarto-pe.qmd
+            text: quarto-pe（知る）
+          - href: brothers/quarto-plus.qmd
+            text: quarto-plus（統合）
+          - href: brothers/quarto-dsh.qmd
+            text: quarto-dsh（自動化）
     right:
       - href: https://github.com/watanabe3tipapa/quarto-dsh
         text: GitHub

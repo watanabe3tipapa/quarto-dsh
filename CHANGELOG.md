@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## [0.1.4] - 2026-08-17
+
+「Brothers」カテゴリーの新設（quarto 三兄弟の紹介）と、Kitesurf × Quarto 情報収集の解説記事。
+
+### Added
+- **Brothers カテゴリー**: ナビバーにトップレベル `Brothers` ドロップダウンを新設（`応用・連携 → REPORT → Brothers` の順）。`site/brothers/` 配下に紹介ページ群を配置。
+- **`brothers/index.qmd`**: 三兄弟（quarto-pe=知る / quarto-plus=統合 / quarto-dsh=自動化）のコンセプト・比較表・使い分け指針・補完関係の解説ページ。各記事へのリンクカード 3 枚。
+- **個別解説記事 3 本**: `quarto-pe.qmd`（リファレンス・特徴・長所短所）/ `quarto-plus.qmd`（多形式統合パイプライン・34 種テンプレート・長所短所・「調整中」の明記）/ `quarto-dsh.qmd`（コマンド群・長所短所・既存チュートリアルへの導線）。
+- **LP に「Brothers」セクション**: `index.qmd` に 3 枚のリンクカード（KNOW / INTEGRATE / AUTOMATE）を追加。
+- **`tutorial/kitesurf-quarto.qmd`**: Quarto × quarto-dsh × Kitesurf で情報収集を自動化する詳細解説記事（Quick Actions / CDP / MCP、lint / scan / chat、cron 定期収集の CI 例）。「応用・連携」メニューに追加。
+
+### Changed
+- ナビバーを再構成: `チュートリアル → 応用・連携 → REPORT → Brothers → GitHub`（REPORT と Brothers の位置を入れ替え）。
+
 ## [0.1.3] - 2026-08-17
 
 REPORT カテゴリーの新設と Cloudflare Kitesurf 評価レポートの追加。

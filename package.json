@@ -1,6 +1,6 @@
 {
   "name": "quarto-dsh",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Quarto editing and rendering enhancement harness (quarto-pe knowledge x Cordis plugin architecture)",
   "type": "module",
   "private": true,

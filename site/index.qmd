@@ -203,6 +203,45 @@ AI エージェント向けに設計されたステートレス・サーバー�
 :::
 
 ::: {.no-brutal-box}
+## Brothers
+:::
+
+::: {.grid}
+::: {.g-col-4}
+<div class="content-card">
+<span class="card-label">KNOW</span>
+### quarto-pe
+
+公式仕様に基づく実在キーだけを体系化したチートシート兼リファレンス。Quarto を「知る」。
+
+<a class="cta" href="brothers/quarto-pe.qmd">詳しく →</a>
+</div>
+:::
+
+::: {.g-col-4}
+<div class="content-card">
+<span class="card-label">INTEGRATE</span>
+### quarto-plus
+
+`.md` / `.qmd` / `.adoc` を単一サイトへ統合するパイプライン。文書を「統合する」。
+
+<a class="cta" href="brothers/quarto-plus.qmd">詳しく →</a>
+</div>
+:::
+
+::: {.g-col-4}
+<div class="content-card">
+<span class="card-label">AUTOMATE</span>
+### quarto-dsh
+
+lint / scan / render / ci / chat で Quarto を検証・自動化するハーネス。正確に「自動で」。
+
+<a class="cta" href="brothers/quarto-dsh.qmd">詳しく →</a>
+</div>
+:::
+:::
+
+::: {.no-brutal-box}
 ## 読み進める
 :::
 
