@@ -8,76 +8,59 @@
 
 **Quarto、自動化。正確に。**
 
-quarto-dsh は、Quarto の編集・レンダリングを「正確に・自動で」支えるハーネスです。[quarto-pe](https://github.com/watanabe3tipapa/quarto-pe)（Quarto の正確な設定・記法知識）と [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（「Everything is a Plugin」のエージェント基盤）の技術エッセンスを融合しました。
-
-実在キーだけを検証し、記法を検査し、レンダリングを自動化します。CLI / Web UI / LSP の 3 つの顔を持ちます。
+quarto-dsh は、Quarto の編集・レンダリングを「正確に・自動で」支えるハーネスです。quarto-pe（Quarto の正確な設定・記法知識）と deepseek-harness（エージェント基盤）の技術要素を統合し、設定キーと記法を公式仕様に基づいて検証・修正し、レンダリングを自動化するためのツール群を提供します。CLI、Web UI、LSP の三つのインターフェースを備えます。
 
 [日本語](README.md) | [English](README_EN.md)
 
-## コンセプト
+概要・主な用途
 
-### なぜ「dsh」なのか
+- _quarto.yml と front matter の実在キー検証（lint）_
+- Q Markdown 記法・チャンク・相互参照・Div の検査（scan）
+- quarto render / preview の自動化（render）
+- テンプレートからのプロジェクト生成（project）
+- DeepSeek ベースのエージェントによる検証・修正・レンダリング（chat）
+- Web ブラウザでの操作（web）
+- エディタ連携用の LSP（quarto-dsh-lsp）
 
-「**d**eepseek-**s**eep-seek-**h**arness」に由来します。Quarto の設定や記法を「深く探索（seep-seek）」し、エージェント基盤（harness）として編集・レンダリングを遂行します。
+コンセプト
 
-Quarto は高機能な一方、`_quarto.yml` のキーは `project` / `format` / `website` / `book` / `execute` などに散在し、ネット上の情報には実在しない記法や誤ったコマンドも混ざっています。quarto-dsh はその罠を **公式仕様に基づく実在キー** で検証し、間違った設定を「その場で」指摘します。
+Quarto の設定キーや記法は公式仕様がある一方で、ネット上には実在しないキーや誤った例が混在します。quarto-dsh は実在するキーだけを辞書化して検証し、誤った設定をその場で指摘・修正支援します。知識層は quarto-pe のリファレンスに基づき凍結・独立管理されています。
 
-| 営み | quarto-dsh の対応物 |
-|---|---|
-| 設定キーを検証する | `quarto-dsh lint` が `_quarto.yml` / front matter を実在キーで検証 |
-| 本文の記法を検査する | `quarto-dsh scan` が callout 型・チャンクオプション・相互参照・Div を検査 |
-| レンダリングを自動化する | `quarto-dsh render` が quarto render / preview を実行 |
-| プロジェクトを作成する | `quarto-dsh project` がテンプレートから雛形を展開 |
-| エージェントに依頼する | `quarto-dsh chat` が LLM で検証・修正・レンダリングを遂行 |
-| エディタで補完・診断 | `quarto-dsh-lsp` が `.qmd` / `_quarto.yml` を支援 |
-| 公開する | `quarto-dsh ci` が GitHub Actions による GitHub Pages 自動デプロイを生成 |
+主な機能（概要）
 
-### 正確さが命
+- lint: `_quarto.yml` と front matter を実在キーで検証
+- scan: callout 型、チャンクオプション、相互参照、Div の開閉などの本文記法検査
+- render: Quarto の render / preview を自動実行（CLI・エージェント・CI から利用可能）
+- project: 複数テンプレートからプロジェクト雛形を生成
+- chat: DeepSeek エージェントで検証・修正・レンダリングを実行（DEEPSEEK_API_KEY を利用）
+- web: ブラウザベースの UI で lint/scan/render/preview/chat を操作
+- LSP: `.qmd` / `_quarto.yml` の補完と診断を提供
+- CI: GitHub Actions による GitHub Pages 自動デプロイ設定の生成
 
-`project.type` は実在値のみ（default / website / book / manuscript）。旧 quarto-pe に含まれていた実在しない記法（article / blog / presentation など）や実在しないコマンド（`quarto check project` / `quarto config` など）は収録していません。
+インストールと開始（事実に基づく手順）
 
-- **実在キーの検証** — 辞書は quarto-pe のリファレンスを基に凍結し独立管理
-- **ゼロ依存の自動化** — レンダリング・検証を CLI / Web UI / LSP のすべてから実行
-- **プラグイン型アーキテクチャ** — 実物の Cordis（`@cordisjs/core`）上に構築
-
-## 特徴
-
-- **lint（設定検証）**: `_quarto.yml` と front matter を実在キーで検証
-- **scan（記法検査）**: callout 型・チャンクオプション・相互参照・Div の開閉を検査
-- **render（レンダリング自動化）**: quarto render / preview を CLI・エージェント・CI から実行
-- **project（プロジェクト生成）**: 5 種のテンプレートから雛形を展開
-- **chat（LLM エージェント）**: DeepSeek で検証・修正・レンダリングを遂行
-- **web（Web UI）**: ブラウザで lint / scan / render / preview / chat
-- **LSP（エディタ連携）**: 補完と診断を `.qmd` / `_quarto.yml` で提供
-- **CI 自動公開**: GitHub Actions のデプロイ設定をコマンド一発で生成
-
-## インストール
-
-### 前提条件
+前提条件
 
 | ツール | 必要バージョン | 確認コマンド |
-|---|---|---|
-| [Quarto](https://quarto.org/docs/get-started/) | >= 1.3 | `quarto --version` |
+|---|---:|---|
+| Quarto | >= 1.3 | `quarto --version` |
 | Node.js | >= 20 | `node --version` |
 | pnpm | 任意 | `pnpm --version` |
 
-macOS では `brew install quarto` で Quarto を揃えられます。
+（注）macOS では `brew install quarto` で Quarto を入手できます（公式手順を参照してください）。
 
-### 1. リポジトリを取得する
+取得とビルド
+
+リポジトリをクローンしてビルドします。
 
 ```bash
 git clone https://github.com/watanabe3tipapa/quarto-dsh.git
 cd quarto-dsh
-```
-
-### 2. ビルドする
-
-```bash
 pnpm install
 pnpm build        # tsc + テンプレートコピー
 ```
 
-### 3. 使う
+基本的な利用例
 
 ```bash
 quarto-dsh lint          # _quarto.yml を実在キーで検証
@@ -85,14 +68,9 @@ quarto-dsh scan index.qmd
 quarto-dsh render        # quarto render を実行
 ```
 
-LLM エージェントは `DEEPSEEK_API_KEY` を設定して:
+DeepSeek を使う chat 機能は環境変数で API キーを与えて実行します（環境変数名は README に示されています）。
 
-```bash
-export DEEPSEEK_API_KEY=sk-...
-quarto-dsh chat "index.qmd を quarto lint で検証して修正して"
-```
-
-## CLI
+CLI（コマンド一覧、README に記載の通り）
 
 ```sh
 quarto-dsh lint [dir]                        # _quarto.yml と qmd front matter を実在キーで検証
@@ -106,57 +84,64 @@ quarto-dsh list-templates                    # テンプレート一覧
 quarto-dsh help                              # このヘルプ
 ```
 
-## LSP
+LSP（エディタ連携）
 
-`quarto-dsh-lsp` をエディタの LSP サーバーとして登録すると、`.qmd` と `_quarto.yml` で:
+`quarto-dsh-lsp` をエディタの LSP サーバーとして登録すると、`.qmd` と `_quarto.yml` に対して以下を提供します：
 
-- **補完** — YAMLキー / Q markdown 記法 / チャンクオプション
-- **診断** — callout 型・チャンクオプション・相互参照・Div の開閉・実在しないキー
+- 補完 — YAMLキー / Q Markdown 記法 / チャンクオプション
+- 診断 — callout 型・チャンクオプション・相互参照・Div の開閉・実在しないキー
 
-## 知識層
+知識層とテンプレート
 
-`src/knowledge/` に quarto-pe の知識を辞書として凍結・独立管理しています。
+src/knowledge/ に quarto-pe の知識を辞書として凍結・独立管理しています。主な内容（ファイル名はリポジトリの記載に基づく）：
 
-- `yaml-keys.json` — `_quarto.yml` の実在キー（project / website / book / format / execute / vars / ...）
-- `notation.json` — Q markdown 記法 22 種
-- `templates/` — 設定・プロジェクト雛形（academic-paper / website-blog / revealjs-slides / parameterized-report / project-default / ci-github-pages）
+- yaml-keys.json — `_quarto.yml` の実在キー
+- notation.json — Q Markdown 記法の定義
+- templates/ — プロジェクト雛形（複数テンプレートを含む）
 
-出典の再取得は `pnpm extract-knowledge`（`scripts/extract-quarto-pe.ts`）で行います。
+知識の再取得は提供されているスクリプトで行えます（package.json の scripts を参照）。
 
-## アーキテクチャ
+アーキテクチャ（概略）
 
-```
-src/
-  core/      Cordis 上の中核: セッションログ(append-only) / 能力シーム(llm・shell・tools) / エージェントループ
-  llm/       DeepSeek アダプタ (streaming, tool_calls 累積)
-  shell/     ローカルシェル (quarto CLI 実行)
-  tools/     quarto-render / quarto-lint / quarto-scan / quarto-project
-  knowledge/ 凍結辞書 + テンプレート
-  cli/       CLI エントリ
-  web/       ゼロ依存の HTTP サーバー + 単一 HTML UI
-  lsp/       ミニマル LSP サーバー (stdio)
-  ci/        GitHub Actions 設定生成
-```
+主なディレクトリと役割（リポジトリ内の構成を要約）：
 
-## ドキュメント
+- src/core/      — Cordis 上の中核（セッションログ、能力シーム、エージェントループ）
+- src/llm/       — DeepSeek アダプタ
+- src/shell/     — ローカルシェル（Quarto CLI 実行）
+- src/tools/     — 渡された機能（quarto-render / quarto-lint / quarto-scan / quarto-project 等）
+- src/knowledge/ — 凍結辞書とテンプレート
+- src/cli/       — CLI エントリ
+- src/web/       — 単一 HTML の Web UI と HTTP サーバー
+- src/lsp/       — ミニマル LSP サーバー
+- src/ci/        — GitHub Actions 設定生成
 
-- [公開サイト（LP + チュートリアル）](https://watanabe3tipapa.github.io/quarto-dsh/) — インストール・lint / scan / render / project / chat / web / LSP / CI の使い方
-- [DEV-MEMO](DEV-MEMO.md) — 開発メモ
-- [CHANGELOG](CHANGELOG.md) — 変更履歴
+ドキュメント
 
-## テスト
+- 公開サイト（LP + チュートリアル）: https://watanabe3tipapa.github.io/quarto-dsh/ — インストールや各機能のより詳細な使い方
+- 開発メモ: DEV-MEMO.md
+- 変更履歴: CHANGELOG.md
+
+テストと型チェック
+
+リポジトリにはテストと型チェック用のスクリプトが用意されています（package.json に記載）。
 
 ```sh
-pnpm test        # 19 tests
-pnpm typecheck
+pnpm test        # テストを実行
+pnpm typecheck   # 型チェック
 ```
 
-## ライセンス
+開発状態
 
-MITライセンス — 詳細は [LICENSE](LICENSE) ファイルを参照してください。
+- バージョンはパッケージ定義とバッジに基づき v0.1.4（リリースやタグはリポジトリ参照）
+- Node.js >= 20 を想定したビルド・実行環境
 
-## 連絡先
+ライセンス
 
-GitHub: [https://github.com/watanabe3tipapa/quarto-dsh](https://github.com/watanabe3tipapa/quarto-dsh)
+MIT ライセンス（詳細は LICENSE ファイルを参照してください）。
 
-公開サイト: [https://watanabe3tipapa.github.io/quarto-dsh/](https://watanabe3tipapa.github.io/quarto-dsh/)
+連絡先・関連リンク
+
+- リポジトリ: https://github.com/watanabe3tipapa/quarto-dsh
+- 公開サイト: https://watanabe3tipapa.github.io/quarto-dsh/
+- quarto-pe（知識元）: https://github.com/watanabe3tipapa/quarto-pe
+- deepseek-harness（エージェント基盤の参照先）: https://github.com/deepseek-ai/deepseek-harness
