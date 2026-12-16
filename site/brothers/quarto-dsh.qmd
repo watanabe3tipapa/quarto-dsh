@@ -9,7 +9,7 @@ description: "Quarto の編集・レンダリングを強化するハーネス�
 
 - リポジトリ: https://github.com/watanabe3tipapa/quarto-dsh
 - 公開サイト: https://watanabe3tipapa.github.io/quarto-dsh/
-- ライセンス: MIT（v0.1.3）
+- ライセンス: MIT（v0.1.4）
 
 ## 役割
 
