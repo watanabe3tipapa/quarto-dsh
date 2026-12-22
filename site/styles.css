@@ -1,185 +1,333 @@
 /* ============================================================
-   quarto-dsh — LP 用カスタムスタイル (Neo-brutalism)
-   サイト全体の Neo-brutalism テーマは theme.scss が担当。
-   ここでは LP (index.qmd) 固有のコンポーネントを定義する。
+   quarto-dsh — サイト共通スタイル（Quarto Editor PE 寄せ）
+   quarto-plus の themes/site.css と同じトークン・方針に揃える。
+   LP（index.qmd）専用の見た目は lp.css が担当する。
    ============================================================ */
 
-/* Hero */
-.hero {
-  border: 4px solid #333333;
-  background-color: #ffe14d;
-  padding: 2.5rem 2rem;
-  box-shadow: 10px 10px 0 #333333;
-  margin-bottom: 2.5rem;
+:root {
+  --bg: #ffffff;
+  --fg: #212529;
+  --accent: #2780e3;
+  --accent-dark: #1c65b5;
+  --muted: #f8f9fa;
+  --border: #dee2e6;
+  --radius: 8px;
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Mermaid: subgraph（cluster）の背景色とラベル色（quarto-plus と同値） */
+  --mermaid-fg-color--lightest: #eef2f7;
+  --mermaid-fg-color--lighter: #adb5bd;
+  --mermaid-label-fg-color: #1c65b5;
 }
 
-.hero h1.hero-title {
-  font-size: 3rem;
-  border: none;
-  background: none;
-  box-shadow: none;
-  padding: 0;
-  margin: 0 0 0.5rem;
-  display: block;
-  text-transform: none;
-  letter-spacing: 0.02em;
+html,
+body {
+  background-color: var(--bg);
+  color: var(--fg);
 }
 
-.hero .hero-tagline {
-  font-size: 1.2rem;
+body {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(33, 37, 41, 0.045) 0, rgba(33, 37, 41, 0.045) 1px, transparent 1px, transparent 5mm),
+    repeating-linear-gradient(90deg, rgba(33, 37, 41, 0.045) 0, rgba(33, 37, 41, 0.045) 1px, transparent 1px, transparent 5mm);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==== ナビバー（ダークバー） ==== */
+#quarto-header {
+  background: #212529;
+}
+
+#quarto-header .navbar {
+  background: #212529;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  min-height: 60px;
+  padding: 10px clamp(18px, 3vw, 34px);
+}
+
+#quarto-header .navbar-brand {
+  color: #ffffff;
+  font-size: 1.02rem;
   font-weight: 700;
-  color: #333333;
-  margin-bottom: 1.5rem;
+  letter-spacing: -0.01em;
 }
 
-/* CTA buttons */
-.cta {
-  display: inline-block;
-  border: 4px solid #333333;
-  background-color: #ffffff;
-  color: #333333;
-  font-weight: 900;
-  padding: 0.7rem 1.4rem;
+#quarto-header .navbar-brand:hover {
+  color: #ffffff;
+}
+
+#quarto-header .nav-link {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.92rem;
+  font-weight: 500;
+  padding: 8px 10px;
+}
+
+#quarto-header .nav-link:hover,
+#quarto-header .dropdown-toggle:hover {
+  color: #ffffff;
+}
+
+#quarto-header .nav-link.active {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+#quarto-header .navbar-toggler-icon {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+#quarto-header .form-control,
+#quarto-header .aa-Autocomplete {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #ffffff;
+}
+
+/* ==== サイドバー ==== */
+.sidebar-title {
+  color: var(--fg);
+  font-weight: 700;
+}
+
+.sidebar nav .nav-link {
+  color: #495057;
+}
+
+.sidebar nav .nav-link:hover,
+.sidebar nav .nav-link.active {
+  color: var(--accent-dark);
+  font-weight: 650;
+}
+
+/* ==== コンテンツ枠（本文カラム） ==== */
+#quarto-document-content {
+  margin: 36px auto 64px;
+  /* グリッドアイテムの min-width: auto は min-content（横長SVG等）を下限として
+     列幅を超えて溢れるため、縮小できるようにする */
+  min-width: 0;
+  max-width: 980px;
+  padding: 0 clamp(16px, 3vw, 28px);
+}
+
+/* 狭い画面では本文カラム（最大980px）がビューポート幅を超えて横溢れするため、
+   グリッド領域幅に合わせて縮小する（広い画面ではカラムを広く保つ） */
+@media (max-width: 1240px) {
+  #quarto-document-content {
+    width: 100%;
+  }
+}
+
+/* ==== タイトルブロック ==== */
+#quarto-document-content h1.title {
+  color: var(--fg);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  margin: 0 0 18px;
+}
+
+/* ==== 見出し ==== */
+#quarto-document-content h2 {
+  color: var(--fg);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 42px 0 14px;
+}
+
+#quarto-document-content h3 {
+  color: var(--fg);
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 26px 0 10px;
+}
+
+#quarto-document-content p,
+#quarto-document-content li {
+  line-height: 1.8;
+}
+
+/* ==== インラインリンク ==== */
+#quarto-document-content p a,
+#quarto-document-content li a,
+#quarto-document-content td a {
+  color: var(--accent);
+  font-weight: 600;
   text-decoration: none;
-  box-shadow: 5px 5px 0 #333333;
-  margin-right: 1rem;
-  margin-bottom: 0.5rem;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
-.cta:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 0 0 0 4px #333333;
-  color: #333333;
+#quarto-document-content p a:hover,
+#quarto-document-content li a:hover,
+#quarto-document-content td a:hover {
+  color: var(--accent-dark);
+  text-decoration: underline;
 }
 
-.cta-primary {
-  background-color: #ff2d75;
-  color: #ffffff;
+/* ==== インラインコード ==== */
+#quarto-document-content p code,
+#quarto-document-content li code,
+#quarto-document-content td code,
+#quarto-document-content h2 code {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: #212529;
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  padding: 1px 6px;
 }
 
-.cta-primary:hover {
-  color: #ffffff;
+/* ==== コードブロック ==== */
+/* 枠は外側の div.sourceCode にだけ付ける（preにも付けると二重枠になる） */
+#quarto-document-content div.sourceCode {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow-x: auto;
+  padding: 14px 16px;
 }
 
-/* Content cards (LP) */
+#quarto-document-content div.sourceCode pre.sourceCode {
+  background: transparent;
+  border: none;
+  margin: 0;
+  overflow: visible;
+  padding: 0;
+}
+
+#quarto-document-content pre code,
+#quarto-document-content .sourceCode code {
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  padding: 0;
+}
+
+/* ==== テーブル ==== */
+#quarto-document-content table {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  width: 100%;
+}
+
+#quarto-document-content th,
+#quarto-document-content td {
+  border: 1px solid var(--border);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+#quarto-document-content th {
+  background: var(--muted);
+  font-weight: 700;
+}
+
+/* ==== 引用 / 画像 / 区切り ==== */
+#quarto-document-content blockquote {
+  background: var(--muted);
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  color: #495057;
+  margin: 18px 0;
+  padding: 12px 18px;
+}
+
+#quarto-document-content img {
+  border-radius: 6px;
+  height: auto;
+  max-width: 100%;
+}
+
+#quarto-document-content hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 36px 0;
+}
+
+/* ==== 旧LPコンポーネント（brothers/index 等で使用するカード・ボタン） ==== */
 .content-card {
-  border: 4px solid #333333;
-  background-color: #ffffff;
-  box-shadow: 8px 8px 0 #333333;
-  padding: 1.4rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 3px rgba(16, 42, 51, 0.06);
   height: 100%;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-.content-card:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 0 0 0 4px #333333;
+  padding: 18px 20px;
 }
 
 .content-card .card-label {
-  display: inline-block;
-  background-color: #333333;
-  color: #ffffff;
-  font-weight: 900;
-  font-size: 0.75rem;
-  padding: 0.2rem 0.6rem;
-  margin-bottom: 0.8rem;
-  letter-spacing: 0.05em;
+  color: var(--accent);
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
 }
 
 .content-card h3 {
-  border-bottom: none;
-  padding-bottom: 0;
-  font-size: 1.25rem;
-  margin-bottom: 0.6rem;
-}
-
-.content-card h3 a {
-  border-bottom: none;
+  color: var(--fg);
+  font-size: 1rem;
+  margin: 0 0 8px;
 }
 
 .content-card p {
+  color: #495057;
   font-size: 0.9rem;
-  font-weight: 700;
-  color: #333333;
-  margin-bottom: 0;
 }
 
-/* Badges */
-.badge-nb {
+a.cta {
+  border: 1px solid var(--accent);
+  border-radius: 6px;
   display: inline-block;
-  border: 3px solid #333333;
-  background-color: #ffffff;
-  color: #333333;
-  font-weight: 900;
-  padding: 0.3rem 0.8rem;
-  margin: 0 0.4rem 0.4rem 0;
-  box-shadow: 4px 4px 0 #333333;
-  font-size: 0.8rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  text-decoration: none;
+  background: #ffffff;
+  color: var(--accent-dark);
 }
 
-.badge-nb-yellow { background-color: #ffe14d; }
-.badge-nb-blue   { background-color: #7ec8e3; }
-.badge-nb-lime   { background-color: #9ef01a; }
-.badge-nb-pink   { background-color: #ff2d75; color: #ffffff; }
-
-/* Feature list */
-.feature-list {
-  list-style: none;
-  padding-left: 0;
+a.cta:hover {
+  background: var(--muted);
+  color: var(--accent-dark);
+  text-decoration: none;
 }
 
-.feature-list li {
-  border: 3px solid #333333;
-  background-color: #ffffff;
-  box-shadow: 5px 5px 0 #333333;
-  padding: 0.8rem 1rem;
-  margin-bottom: 1rem;
-  font-weight: 700;
-}
-
-/* Landing: suppress default heading boxes for hero section */
-.no-brutal-box h2 {
-  border: none;
-  background: none;
-  box-shadow: none;
-  display: block;
-  padding: 0;
-  margin: 2.5rem 0 1rem;
-}
-
-/* Steps (reading guide) */
-.step-flow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.step-flow .step {
-  border: 4px solid #333333;
-  background-color: #ffffff;
-  box-shadow: 8px 8px 0 #333333;
-  padding: 1.2rem;
-}
-
-.step-flow .step .step-num {
-  display: inline-block;
-  background-color: #ff2d75;
+a.cta-primary {
+  background: var(--accent);
   color: #ffffff;
-  font-weight: 900;
-  padding: 0.2rem 0.7rem;
-  margin-bottom: 0.6rem;
 }
 
-.step-flow .step h3 {
-  border-bottom: none;
-  padding-bottom: 0;
-  font-size: 1.1rem;
+a.cta-primary:hover {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: #ffffff;
 }
 
-.step-flow .step p {
-  font-size: 0.85rem;
-  font-weight: 700;
+/* ==== LP（ヒーローを持つページ）専用：共通ナビとタイトルブロックを隠す ==== */
+html body:has(#quarto-document-content .hero) {
+  padding-top: 0;
+}
+
+html body:has(#quarto-document-content .hero) #quarto-header {
+  display: none;
+}
+
+html body:has(#quarto-document-content .hero) #title-block-header {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  #quarto-document-content {
+    margin: 22px auto 48px;
+    padding: 0 16px;
+  }
 }

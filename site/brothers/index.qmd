@@ -18,6 +18,7 @@ description: "watanabe3tipapa が公開する Quarto 関連リポジトリ（qua
 ::: {.g-col-4}
 <div class="content-card">
 <span class="card-label">KNOW</span>
+
 ### quarto-pe
 
 公式仕様に基づく実在キーだけを体系化したチートシート兼リファレンス。**「調べる・学ぶ」** を担当し、quarto-dsh の知識基盤にもなっています。
@@ -29,6 +30,7 @@ description: "watanabe3tipapa が公開する Quarto 関連リポジトリ（qua
 ::: {.g-col-4}
 <div class="content-card">
 <span class="card-label">INTEGRATE</span>
+
 ### quarto-plus
 
 `.md` / `.qmd` / `.adoc` を単一サイトへ統合するパイプライン。見出し ID・目次・画像・リンクを正規化し、**「集めて整える」** を担当します。
@@ -40,6 +42,7 @@ description: "watanabe3tipapa が公開する Quarto 関連リポジトリ（qua
 ::: {.g-col-4}
 <div class="content-card">
 <span class="card-label">AUTOMATE</span>
+
 ### quarto-dsh
 
 lint / scan / render / ci / chat で Quarto を検証・自動化するハーネス。**「正しく仕立てる」** を担当し、エージェントや CI から動きます。

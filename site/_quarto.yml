@@ -68,7 +68,7 @@ website:
         icon: github
   page-footer:
     left: "© 2026 watanabe3tipapa"
-    center: "Built with Quarto + quarto-dsh — Neo-brutalism"
+    center: "Built with Quarto + quarto-dsh"
 
 format:
   html:

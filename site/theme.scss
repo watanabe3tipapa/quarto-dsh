@@ -1,349 +1,150 @@
 /*-- scss:defaults --*/
 
-// v1 — Neo-Brutalism (quarto-pe 由来の思想を拝借)
-$primary:   #000000;
-$secondary: #292524;
+// v2 — Quarto Editor PE 寄せ（quarto-plus と共通のトークン）
+// ダークナビバー / 青アクセント / 白地に細罫線・角丸8px / 方眼紙背景。
+// サイト全体の基本スタイルは styles.css が担い、ここでは色・フォント等の
+// デフォルトトークンと、SCSS変数が必要なコンポーネントの規則を持つ。
+$primary:   #2780e3;
+$secondary: #6c757d;
 
-$body-bg:    #f6f6f4;
-$body-color: #000000;
+$body-bg:    #ffffff;
+$body-color: #212529;
 
-$font-family-sans-serif: 'Arial Black', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
-$font-family-monospace:  'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto,
+  "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans",
+  "Noto Sans JP", sans-serif;
+$font-family-monospace: ui-monospace, SFMono-Regular, Menlo, Consolas,
+  "Liberation Mono", monospace;
 
-$headings-font-weight: 900;
-$headings-color: #000000;
-$headings-font-family: 'Arial Black', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
-
-// Neo-brutalism palette
-$nb-black:        #333333;
-$nb-yellow:       #ffe14d;
-$nb-lime:         #9ef01a;
-$nb-blue:         #7ec8e3;
-$nb-salmon:       #ffadad;
-$nb-pink:         #ff2d75;
-$nb-bg:           #f6f6f4;
-
-// Navbar (black)
-$navbar-dark-color:       #ffffff;
-$navbar-dark-hover-color: $nb-yellow;
-$navbar-dark-active-color: $nb-yellow;
-$navbar-padding-y: 1rem;
-
-// Cards
-$card-border-radius: 0px;
-$card-border-color:  $nb-black;
-$card-bg:            #ffffff;
-$card-cap-bg:        #ffffff;
-$card-color:         $nb-black;
+$headings-font-weight: 700;
+$headings-color: #212529;
+$headings-font-family: $font-family-sans-serif;
 
 // Links
-$link-color: $nb-black;
-$link-hover-color: $nb-pink;
+$link-color: #2780e3;
+$link-hover-color: #1c65b5;
 $link-decoration: none;
-$link-hover-decoration: none;
+$link-hover-decoration: underline;
 
 // Code
-$code-color: $nb-black;
-$code-bg: $nb-yellow;
+$code-color: #212529;
+$code-bg: #f8f9fa;
 
 // Borders
-$border-color: $nb-black;
-$border-radius: 0px;
+$border-color: #dee2e6;
+$border-radius: 8px;
 
 // Tables
-$table-color: $nb-black;
-$table-bg: #ffffff;
-$table-border-color: $nb-black;
+$table-color: #212529;
+$table-border-color: #dee2e6;
 
 // Blockquotes
-$blockquote-color: $nb-black;
+$blockquote-color: #495057;
 
 /*-- scss:rules --*/
 
-// Base
-body {
-  background-color: $nb-bg;
-  color: $nb-black;
-  font-family: 'Arial Black', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
-}
-
-// Links
-a {
-  color: $nb-black;
-  font-weight: 700;
-  text-decoration: none;
-  border-bottom: 3px solid $nb-pink;
-}
-
-a:hover {
-  color: $nb-pink;
-  border-bottom: 3px solid $nb-pink;
-}
-
-// Navbar
-.navbar {
-  background-color: $nb-black;
-  border-bottom: 4px solid $nb-yellow;
-  box-shadow: 0 4px 0 $nb-black;
-}
-
-.navbar .navbar-brand {
-  color: #ffffff;
-  font-weight: 900;
-  letter-spacing: 0.03em;
-  font-size: 1.1em;
-  border-bottom: none;
-}
-
-.navbar .navbar-nav .nav-link {
-  color: #ffffff;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  font-size: 0.85em;
-  border-bottom: none;
-  margin: 0 0.2rem;
-  padding: 0.3rem 0.6rem;
-}
-
-.navbar .navbar-nav .nav-link:hover {
-  color: $nb-yellow;
-  background-color: $nb-black;
-  border-bottom: none;
-  box-shadow: inset 0 -4px 0 $nb-yellow;
-}
-
-.navbar .navbar-nav .nav-link.active {
-  color: $nb-yellow;
-  font-weight: 900;
-  border-bottom: 3px solid $nb-yellow;
-}
-
-.navbar .quarto-navbar-tools .quarto-navigation-tool {
-  color: #ffffff;
-}
-
-.navbar .quarto-navbar-tools .quarto-navigation-tool:hover {
-  color: $nb-yellow;
-}
-
-.navbar .navbar-toggler-icon {
-  filter: invert(1);
-}
-
-// Dropdown
-.navbar .dropdown-menu {
-  background-color: #ffffff;
-  border: 3px solid $nb-black;
-  border-radius: 0;
-  box-shadow: 6px 6px 0 $nb-black;
-}
-
-.navbar .dropdown-item {
-  color: $nb-black;
-  font-weight: 700;
-  border-bottom: none;
-}
-
-.navbar .dropdown-item:hover {
-  color: $nb-pink;
-  background-color: $nb-yellow;
-  border-bottom: none;
-}
-
-// Headings
+// Headings: plain dark text（旧テーマの色付きボックス・太字フォントを廃止）
 h1, h2, h3, h4 {
-  font-family: 'Arial Black', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
-  font-weight: 900;
-  color: $nb-black;
-}
-
-h1 {
-  font-size: 2.5em;
-  border: 4px solid $nb-black;
-  background-color: $nb-yellow;
-  padding: 0.5rem 1rem;
-  box-shadow: 8px 8px 0 $nb-black;
-  display: inline-block;
-  margin-bottom: 2rem;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-}
-
-h2 {
-  font-size: 1.7em;
-  border: 3px solid $nb-black;
-  background-color: $nb-blue;
-  padding: 0.4rem 0.9rem;
-  box-shadow: 6px 6px 0 $nb-black;
-  display: inline-block;
-  margin-top: 2.5rem;
-}
-
-h3 {
-  font-size: 1.35em;
-  font-weight: 900;
-  border-bottom: 3px solid $nb-black;
-  padding-bottom: 0.3rem;
-}
-
-// Cards
-.card {
-  border: 4px solid $nb-black;
-  border-radius: 0;
-  box-shadow: 8px 8px 0 $nb-black;
-  background-color: #ffffff;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-}
-
-.card:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 0 0 0 4px $nb-black;
-}
-
-.card .card-body {
-  padding: 1.4rem;
-}
-
-.card .card-title {
-  font-weight: 900;
-  font-size: 1.2em;
-}
-
-.card .card-title a {
-  color: $nb-black;
-  text-decoration: none;
-  border-bottom: none;
-}
-
-.card .card-title a:hover {
-  color: $nb-pink;
-  border-bottom: none;
-}
-
-.card .card-text {
-  font-size: 0.95em;
   font-weight: 700;
-  color: $nb-black;
+  color: #212529;
+  letter-spacing: -0.01em;
 }
 
-// Code blocks
-div.sourceCode {
-  border: 3px solid $nb-black;
-  border-radius: 0;
+// Cards / listings: white + 1px border + small radius
+.card,
+.quarto-listing-card {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
   background-color: #ffffff;
-  box-shadow: 5px 5px 0 $nb-black;
+  box-shadow: 0 1px 3px rgba(16, 42, 51, 0.06);
+}
+
+.card-title {
+  font-weight: 700;
+}
+
+// Code blocks: soft muted background
+div.sourceCode {
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  background-color: #f8f9fa;
 }
 
 pre.sourceCode {
-  background-color: #ffffff;
-  font-size: 0.85em;
+  background-color: #f8f9fa;
+  font-size: 0.88rem;
 }
 
-code {
-  background-color: $nb-yellow;
-  color: $nb-black;
-  padding: 0.15em 0.4em;
-  font-size: 0.85em;
-  border-radius: 0;
-  border: 2px solid $nb-black;
-}
-
-// Footer
-.page-footer {
-  border-top: 4px solid $nb-black;
-  font-size: 0.8em;
-  color: $nb-black;
-  background-color: $nb-bg;
-}
-
-// Callout blocks
+// Callouts: keep Quarto's colored accents, soften the corners
 .callout {
-  border: 3px solid $nb-black !important;
-  border-radius: 0 !important;
-  box-shadow: 6px 6px 0 $nb-black;
+  border-radius: 8px !important;
 }
 
-// Blockquote
+// Blockquote: left accent line on muted ground
 blockquote {
-  border: 3px solid $nb-black;
-  border-left-width: 3px;
-  padding: 1rem;
-  color: $nb-black;
-  background-color: $nb-lime;
+  border-left: 4px solid #2780e3;
+  background-color: #f8f9fa;
+  border-radius: 0 8px 8px 0;
+  color: #495057;
+  padding: 0.8rem 1rem;
 }
 
-// Horizontal rule
-hr {
-  border-top: 4px solid $nb-black;
-  margin: 2rem 0;
-}
-
-// Table
+// Table: thin rules, muted header row
 .table {
   th {
-    border-top: 4px solid $nb-black;
-    font-weight: 900;
-    font-size: 0.85em;
-    background-color: $nb-yellow;
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+    font-weight: 700;
+    font-size: 0.9rem;
   }
   td {
-    border-top: 2px solid $nb-black;
+    border-color: #dee2e6;
   }
 }
 
-// Search
-.quarto-search .search-input {
-  border-radius: 0;
-  border: 3px solid $nb-black;
-}
-
-// TOC
-#TOC {
-  border: 3px solid $nb-black;
+// Dropdown: white panel with thin border and soft shadow
+.navbar .dropdown-menu {
   background-color: #ffffff;
-  padding: 1rem;
-  box-shadow: 6px 6px 0 $nb-black;
+  border: 1px solid #dee2e6;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(16, 42, 51, 0.12);
 }
 
-#TOC a {
-  border-bottom: none;
-}
-
-// Figure captions / table captions
-.figure-caption, .table-caption {
-  font-weight: 700;
-  color: $nb-black;
-}
-
-// Listings (cards)
-.quarto-listing-card {
-  border: 4px solid $nb-black;
-  border-radius: 0;
-  box-shadow: 8px 8px 0 $nb-black;
-  background-color: #ffffff;
+.navbar .dropdown-item:hover {
+  background-color: #f8f9fa;
+  color: #1c65b5;
 }
 
 // Tabset
 .nav-tabs .nav-link {
-  border: 3px solid $nb-black;
-  border-radius: 0;
-  color: $nb-black;
-  font-weight: 700;
+  border: 1px solid #dee2e6;
+  border-radius: 8px 8px 0 0;
+  color: #212529;
   margin-right: 0.4rem;
 }
 
 .nav-tabs .nav-link.active {
-  background-color: $nb-yellow;
-  color: $nb-black;
+  background-color: #f8f9fa;
+  color: #1c65b5;
+  font-weight: 700;
 }
 
 .tab-content {
-  border: 3px solid $nb-black;
+  border: 1px solid #dee2e6;
+  border-radius: 0 8px 8px 0;
   padding: 1rem;
-  background-color: #ffffff;
+  background-color: #f8f9fa;
 }
 
-// Panel (grid columns) spacing
-.panel-grid {
-  row-gap: 2rem;
+// Footer
+.page-footer {
+  border-top: 1px solid #dee2e6;
+  color: #6c757d;
+  background-color: transparent;
+  font-size: 0.85em;
+}
+
+// Figure / table captions
+.figure-caption, .table-caption {
+  color: #6c757d;
 }

@@ -3,32 +3,77 @@ title: "quarto-dsh"
 description: |
   Quarto 編集・レンダリング強化ハーネス。
   Quarto の正確な知識（quarto-pe）とエージェント基盤（deepseek-harness）を融合。
+format:
+  html:
+    toc: false
+    css: [lp.css]
 ---
 
-::: {.hero}
-# Quarto 編集・レンダリングを「正確に・自動で」
+<header class="hero lp2-masthead">
+<div class="lp2-masthead__inner">
+<span class="lp2-brand">quarto-dsh</span>
+<nav class="lp2-navlinks" aria-label="主要ナビゲーション">
+<a href="tutorial/install.html">Tutorial</a>
+<a href="brothers/index.html">Brothers</a>
+<a href="report/kitesurf.html">Report</a>
+<a href="https://github.com/watanabe3tipapa/quarto-dsh">GitHub</a>
+</nav>
+<span class="lp2-tag">v0.1.4 · lint / scan / render</span>
+</div>
+</header>
 
-::: {.hero-tagline}
+<main class="lp2">
+
+<p class="lp2-eyebrow">QUARTO EDITING & RENDERING HARNESS · v0.1.4</p>
+
+<h1>Quarto 編集・レンダリングを「正確に・自動で」</h1>
+
+<p class="lp2-lead">
 `quarto-dsh` は **Quarto の実在キーだけを検証** し、**記法を検査**し、**レンダリングを自動化**するための CLI / Web UI / LSP ツールです。
-
 ネットに転がる誤った設定に惑わされず、公式仕様に基づく正確な設定だけを手元で確認できます。
-:::
+</p>
 
-<a class="cta cta-primary" href="tutorial/install.qmd">始める →</a>
-<a class="cta" href="https://github.com/watanabe3tipapa/quarto-dsh">GitHub</a>
-:::
+<div class="lp2-cta">
+<a class="lp2-btn lp2-btn--primary" href="tutorial/install.html">始める →</a>
+<a class="lp2-btn lp2-btn--outline" href="https://github.com/watanabe3tipapa/quarto-dsh">GitHub</a>
+</div>
 
-::: {.no-brutal-box}
-## なぜ quarto-dsh か
-:::
+<ul class="lp2-proof">
+<li>実在キーのみ検証</li>
+<li>記法を検査</li>
+<li>レンダリング自動化</li>
+<li>GitHub Pages CI</li>
+</ul>
 
-Quarto は高機能な一方、`_quarto.yml` のキーは `project` / `format` / `website` / `book` / `execute` などに散在し、Web 上の情報には実在しない記法や誤ったコマンドが混ざっています。
+<div class="lp2-pipeline" aria-label="ワークフロー">
+<span class="lp2-pipe-step">lint</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">scan</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">render</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">ci</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">GitHub Pages</span>
+</div>
 
-`quarto-dsh` は [quarto-pe](https://github.com/watanabe3tipapa/quarto-pe)（Quarto の正確な設定・記法知識）と [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（プラグイン型エージェント基盤）の技術エッセンスを融合し、**正確さと自動化**を両立させました。
+<section class="lp2-section">
+<h2>なぜ quarto-dsh か</h2>
+<p>Quarto は高機能な一方、`_quarto.yml` のキーは `project` / `format` / `website` / `book` / `execute` などに散在し、Web 上の情報には実在しない記法や誤ったコマンドが混ざっています。</p>
+<p>`quarto-dsh` は [quarto-pe](https://github.com/watanabe3tipapa/quarto-pe)（Quarto の正確な設定・記法知識）と [deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)（プラグイン型エージェント基盤）の技術エッセンスを融合し、**正確さと自動化**を両立させました。</p>
+<div class="lp2-callout">
+<strong>WHY</strong>
+<p>実在しないキーや誤ったコマンドに頼ると、設定が壊れても気づけません。正確さの土台が必要です。</p>
+<strong>WHAT</strong>
+<p>lint が実在キーで検証し、scan が記法を検査します。render がレンダリングとプロジェクト生成を自動化します。</p>
+<strong>HOW</strong>
+<p><code>quarto-dsh lint</code> / <code>scan</code> / <code>render</code> を、エージェントや CI からそのまま実行できます。</p>
+</div>
+</section>
 
-::: {.no-brutal-box}
-## DeepSeek Harness について
-:::
+<section class="lp2-section">
+<h2>DeepSeek Harness について</h2>
+<p>quarto-dsh の基盤となった DeepSeek Harness（DSH）と、`.qmd` との相性についてまとめます。</p>
 
 ::: {.callout-note collapse="true"}
 ## DeepSeek Harness (DSH) とは
@@ -118,56 +163,36 @@ DeepSeek Harness は、**「好きなモデルで好きな作業を自動化」*
 **結論**: `.qmd` は単なるテキストファイルであるため、DeepSeek Harness のファイル操作やコード実行プラグインと自然に連携でき、Quarto ドキュメントの自動処理・最適化に有効です。
 :::
 
-::: {.no-brutal-box}
-## 機能
-:::
+</section>
 
-::: {.grid}
-::: {.g-col-4}
-<div class="content-card">
-<span class="card-label">VALIDATE</span>
-### ✅ lint
-
-`_quarto.yml` と front matter を**実在キー**で検証。`project.type: blog` のような実在しない値も即座に指摘します。
-
-```bash
-quarto-dsh lint
-```
-</div>
-:::
-
-::: {.g-col-4}
-<div class="content-card">
-<span class="card-label">INSPECT</span>
-### 🔍 scan
-
-callout 型・チャンクオプション・相互参照・Div の開閉を `.qmd` ごとに検査します。
-
-```bash
-quarto-dsh scan index.qmd
-```
-</div>
-:::
-
-::: {.g-col-4}
-<div class="content-card">
-<span class="card-label">AUTOMATE</span>
-### 🚀 render
-
-`quarto render` / `preview` をエージェントや CI から実行。テンプレートからプロジェクト生成、GitHub Pages デプロイ設定の生成もできます。
-
-```bash
-quarto-dsh render
+<section class="lp2-section">
+<h2>機能</h2>
+<div class="lp2-cards">
+<article class="lp2-card">
+<p class="lp2-card__label">VALIDATE</p>
+<h3>✅ lint</h3>
+<p>`_quarto.yml` と front matter を**実在キー**で検証。`project.type: blog` のような実在しない値も即座に指摘します。</p>
+<pre><code>quarto-dsh lint</code></pre>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">INSPECT</p>
+<h3>🔍 scan</h3>
+<p>callout 型・チャンクオプション・相互参照・Div の開閉を `.qmd` ごとに検査します。</p>
+<pre><code>quarto-dsh scan index.qmd</code></pre>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">AUTOMATE</p>
+<h3>🚀 render</h3>
+<p>`quarto render` / `preview` をエージェントや CI から実行。テンプレートからプロジェクト生成、GitHub Pages デプロイ設定の生成もできます。</p>
+<pre><code>quarto-dsh render
 quarto-dsh project website-blog my-blog
-quarto-dsh ci
-```
+quarto-dsh ci</code></pre>
+</article>
 </div>
-:::
-::::
+</section>
 
-::: {.no-brutal-box}
-## 機能一覧
-:::
+<section class="lp2-section">
+<h2>機能一覧</h2>
 
 | 機能 | 内容 |
 |------|------|
@@ -180,97 +205,54 @@ quarto-dsh ci
 | `quarto-dsh web` | ブラウザで lint / scan / render / chat |
 | `quarto-dsh-lsp` | エディタの補完・診断 |
 
-<span class="badge-nb badge-nb-pink">CLI</span>
-<span class="badge-nb badge-nb-yellow">Web UI</span>
-<span class="badge-nb badge-nb-blue">LSP</span>
-<span class="badge-nb badge-nb-lime">DeepSeek Agent</span>
+<p><span class="lp2-pill">CLI</span><span class="lp2-pill">Web UI</span><span class="lp2-pill">LSP</span><span class="lp2-pill">DeepSeek Agent</span></p>
+</section>
 
-::: {.no-brutal-box}
-## レポート
-:::
-
-::: {.grid}
-::: {.g-col-4}
-<div class="content-card">
-<span class="card-label">REPORT</span>
-### 🪁 kitesurf
-
-AI エージェント向けに設計されたステートレス・サーバーレスブラウザ **Cloudflare Kitesurf** の特性、LP 解析での活用法、そしてセキュリティ上のリスクを評価した考察レポート。
-
-<a class="cta" href="report/kitesurf.qmd">レポートを読む →</a>
+<section class="lp2-section">
+<h2>レポート</h2>
+<div class="lp2-panel">
+<p>AI エージェント向けに設計されたステートレス・サーバーレスブラウザ <strong>Cloudflare Kitesurf</strong> の特性、LP 解析での活用法、そしてセキュリティ上のリスクを評価した考察レポートです。</p>
+<p><a class="lp2-btn lp2-btn--primary" href="report/kitesurf.html">レポートを読む →</a></p>
 </div>
-:::
-:::
+</section>
 
-::: {.no-brutal-box}
-## Brothers
-:::
-
-::: {.grid}
-::: {.g-col-4}
-<div class="content-card">
-<span class="card-label">KNOW</span>
-### quarto-pe
-
-公式仕様に基づく実在キーだけを体系化したチートシート兼リファレンス。Quarto を「知る」。
-
-<a class="cta" href="brothers/quarto-pe.qmd">詳しく →</a>
+<section class="lp2-section">
+<h2>Brothers</h2>
+<div class="lp2-cards">
+<article class="lp2-card">
+<p class="lp2-card__label">KNOW</p>
+<h3>quarto-pe</h3>
+<p>公式仕様に基づく実在キーだけを体系化したチートシート兼リファレンス。Quarto を「知る」。</p>
+<p><a href="brothers/quarto-pe.html">詳しく →</a></p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">INTEGRATE</p>
+<h3>quarto-plus</h3>
+<p>`.md` / `.qmd` / `.adoc` を単一サイトへ統合するパイプライン。文書を「統合する」。</p>
+<p><a href="brothers/quarto-plus.html">詳しく →</a></p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">AUTOMATE</p>
+<h3>quarto-dsh</h3>
+<p>lint / scan / render / ci / chat で Quarto を検証・自動化するハーネス。正確に「自動で」。</p>
+<p><a href="brothers/quarto-dsh.html">詳しく →</a></p>
+</article>
 </div>
-:::
+</section>
 
-::: {.g-col-4}
-<div class="content-card">
-<span class="card-label">INTEGRATE</span>
-### quarto-plus
+<section class="lp2-section">
+<h2>読み進める</h2>
+<p>はじめての方は、この4ステップから。</p>
+<ol class="lp2-steps">
+<li><span class="lp2-step-num">1</span><div><h3><a href="tutorial/install.html">インストール</a></h3><p>セットアップと動作確認。</p></div></li>
+<li><span class="lp2-step-num">2</span><div><h3><a href="tutorial/lint.html">lint / scan</a></h3><p>設定を検証し、記法を検査。</p></div></li>
+<li><span class="lp2-step-num">3</span><div><h3><a href="tutorial/render.html">render</a></h3><p>レンダリングを自動化し、プロジェクトを生成。</p></div></li>
+<li><span class="lp2-step-num">4</span><div><h3><a href="tutorial/ci.html">CI デプロイ</a></h3><p>GitHub Pages で公開。</p></div></li>
+</ol>
+</section>
 
-`.md` / `.qmd` / `.adoc` を単一サイトへ統合するパイプライン。文書を「統合する」。
-
-<a class="cta" href="brothers/quarto-plus.qmd">詳しく →</a>
-</div>
-:::
-
-::: {.g-col-4}
-<div class="content-card">
-<span class="card-label">AUTOMATE</span>
-### quarto-dsh
-
-lint / scan / render / ci / chat で Quarto を検証・自動化するハーネス。正確に「自動で」。
-
-<a class="cta" href="brothers/quarto-dsh.qmd">詳しく →</a>
-</div>
-:::
-:::
-
-::: {.no-brutal-box}
-## 読み進める
-:::
-
-<div class="step-flow">
-<div class="step">
-<span class="step-num">STEP 1</span>
-### [インストール](tutorial/install.qmd)
-セットアップと動作確認。
-</div>
-<div class="step">
-<span class="step-num">STEP 2</span>
-### [lint / scan](tutorial/lint.qmd)
-設定を検証し、記法を検査。
-</div>
-<div class="step">
-<span class="step-num">STEP 3</span>
-### [render / project](tutorial/render.qmd)
-レンダリングを自動化し、プロジェクトを生成。
-</div>
-<div class="step">
-<span class="step-num">STEP 4</span>
-### [CI デプロイ](tutorial/ci.qmd)
-GitHub Pages で公開。
-</div>
-</div>
-
-::: {.no-brutal-box}
-## クイックスタート
-:::
+<section class="lp2-section">
+<h2>クイックスタート</h2>
 
 ::: {.callout-tip}
 ## 必要なもの
@@ -296,3 +278,11 @@ quarto-dsh render        # レンダリング
 
 `project.type` は実在値のみ（default / website / book / manuscript）。旧 quarto-pe にあった誤記（article / blog / presentation）や実在しないコマンド（`quarto check project` / `quarto config` など）は収録していません。
 :::
+
+</section>
+
+<footer class="lp2-footer">
+<p>quarto-dsh · MIT License · <a href="tutorial/install.html">チュートリアル</a> · <a href="brothers/index.html">Brothers</a> · <a href="report/kitesurf.html">レポート</a> · <a href="https://github.com/watanabe3tipapa/quarto-dsh">GitHub</a></p>
+</footer>
+
+</main>
