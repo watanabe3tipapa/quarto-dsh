@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [0.1.5] - 2026-12-28
+
+サイトのテーマを Quarto Editor PE のデザインへ寄せ、Brothers頁の版数表記を是正し、チュートリアル本文を能動態スタイルへ書き換えた。
+
+### Changed
+
+- **テーマ統一**: サイト全体のテーマを Quarto Editor PE のデザイン（ダークナビバー・青アクセント・方眼紙背景）へ寄せた
+- **Brothers**: 版数表を実版数へ是正した（quarto-pe v0.0.10 / quarto-plus v0.3.5 / quarto-dsh v0.1.5）
+
+### Fixed
+
+- チュートリアルの受動表現を能動態へ書き換えた
+
 ## [0.1.4] - 2026-08-17
 
 「Brothers」カテゴリーの新設（quarto 三兄弟の紹介）と、Kitesurf × Quarto 情報収集の解説記事。
