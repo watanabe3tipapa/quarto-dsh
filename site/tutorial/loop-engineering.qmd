@@ -126,12 +126,12 @@ return { answer: 'step limit reached', steps: maxSteps }; // ← 上限で打ち
 
 ### append-only セッションログ（ledger）
 
-各 step・ツール実行は `SessionLog` に **append-only** で記録されます（`src/core/session.ts`）。
+各 step・ツール実行は `SessionLog` に **append-only** で記録します（`src/core/session.ts`）。
 
 - `createSession()` — セッション開始
 - `append(sessionId, type, payload)` — イベントを追記（`agent/step` / `agent/tool`）
 - `fork(source, boundary)` — 途中から別セッションに分岐
-- ファイル指定時は JSONL に永続化され、再起動後も復元できます
+- ファイル指定時は JSONL に永続化し、再起動後も復元します
 
 これは DeepSeek Harness が説明する「**append-only ledger**（タスクの記録と `fleet resume` での再開）」と同じ発想です。セッションを途中でフォークできる点は、ループの「分岐」を支えます。
 
@@ -143,7 +143,7 @@ return { answer: 'step limit reached', steps: maxSteps }; // ← 上限で打ち
 - `ctx.shell` — コマンド実行（`ShellService`）
 - `ctx.tools` — ツール実行（`ToolRegistry`）
 
-ツール実行の前後には `tools/pre-execute` / `tools/post-execute` イベントが発火し（`src/core/tools.ts:70-87`）、「実行前チェック」「実行後フック」を挿入できます。これは Claude Code の PreToolUse / PostToolUse hook に相当し、**実行環境を検証で固める**ハーネス層の実装です。
+ツール実行の前後には `tools/pre-execute` / `tools/post-execute` イベントが発火し（`src/core/tools.ts:70-87`）、「実行前チェック」「実行後フック」を挿入します。これは Claude Code の PreToolUse / PostToolUse hook に相当し、**実行環境を検証で固める**ハーネス層の実装です。
 
 ## グラフへの発展（今後の余地）
 

@@ -7,7 +7,7 @@ description: "デジタル庁の行政手続データ分析 MCP サーバー（a
 
 [administrative-procedures-mcp](https://github.com/digital-go-jp/administrative-procedures-mcp) は、デジタル庁が公表する行政手続等の棚卸調査結果（約 **75,000 件**）を検索・集計できる MCP サーバーです。MCP 対応チャット（Claude Desktop など）から自然言語で利用できるほか、LLM 不要の専用 CLI **`apcli`** も同梱されています。
 
-Quarto（`quarto-dsh`）と組み合わせることで、**データ取得・集計（MCP / apcli）** と **分析・可視化・レポート生成（Quarto）** を分担し、データ更新からレポート公開までを自動化できます。
+Quarto（`quarto-dsh`）と組み合わせることで、**データ取得・集計（MCP / apcli）** と **分析・可視化・レポート生成（Quarto）** を分担し、データ更新からレポート公開までを自動化します。
 
 ::: {.callout-warning}
 本リポジトリは**技術検証を目的としたサンプルコード**です（MIT License）。
@@ -35,7 +35,7 @@ apcli fetch procedures-survey-r6  # 調査結果データを配布元から取�
 ::: {.callout-note}
 - 調査結果データはリポジトリに**同梱されていません**。`apcli fetch` がデジタル庁の配布ページから最新版を取得し、`datasets/procedures-survey-r6/data.parquet` に変換します。
 - `apcli fetch` は同梱または内容を確認済みの `dataset.yaml` に対してのみ実行してください。
-- MCP 対応チャットから使う場合は、クローンしたディレクトリで Claude Code を起動すると `.mcp.json` により自動接続されます（Claude Desktop は `apcli install desktop` で登録）。
+- MCP 対応チャットから使う場合は、クローンしたディレクトリで Claude Code を起動すると `.mcp.json` により自動接続します（Claude Desktop は `apcli install desktop` で登録）。
 :::
 
 ## 活用シナリオ例
@@ -116,7 +116,7 @@ pip install polars pandas altair
 
 ### 自動化パイプライン
 
-GitHub Actions で `apcli fetch` → `quarto render` → Pages デプロイまでを自動化するジョブを作成できます。
+GitHub Actions で `apcli fetch` → `quarto render` → Pages デプロイまでを自動化するジョブを作成します。
 
 ここでは **2 つのリポジトリ**を扱います。Quarto プロジェクト（レポート本体、以下「レポートリポジトリ」）と、`apcli` を含む administrative-procedures-mcp のクローンです。ワークフローでは後者を `admin-procedures/` サブディレクトリに取得します。
 
@@ -179,12 +179,12 @@ jobs:
         uses: actions/deploy-pages@v4
 ```
 
-- 成果物は `_site/`（本サイトの `output-dir`）に出力され、`upload-pages-artifact` → `deploy-pages` で **GitHub Pages** へ公開されます。デプロイ手順は [CI デプロイ](ci.qmd) と同じ構成です。
+- 成果物を `_site/`（本サイトの `output-dir`）に出力し、`upload-pages-artifact` → `deploy-pages` で **GitHub Pages** へ公開します。デプロイ手順は [CI デプロイ](ci.qmd) と同じ構成です。
 - 社内サーバへ配布する場合は、レンダリング後に同じジョブで `rsync -avz _site/ user@host:/path/to/webroot` を実行しても構いません。
 - レポートが読む Parquet のパスは、`admin-procedures/datasets/procedures-survey-r6/data.parquet` を指すよう `*.qmd` 側を調整してください（後述のディレクトリ配置を参照）。
 
 ::: {.callout-note}
-`apcli` は `datasets/` の位置を環境変数 `ADMIN_PROCEDURES_DATA_DIR` で指定できます（未設定時はリポジトリルートを自動検出）。上の例では取得先を明示しています。
+`apcli` は `datasets/` の位置を環境変数 `ADMIN_PROCEDURES_DATA_DIR` で指定します（未設定時はリポジトリルートを自動検出）。上の例では取得先を明示しています。
 :::
 
 ### インタラクティブ UI
@@ -201,12 +201,12 @@ quarto preview           # Quarto ドキュメントのライブプレビュー
 - `apcli preview` は Chrome（138 以降）の内蔵 AI（Gemini Nano）で動作確認するための**localhost 専用**です。複数条件の組み合わせなど複雑なクエリは、CLI またはフル機能の LLM を使うのが確実です。
 
 ::: {.callout-warning}
-`apcli preview` は既定で `127.0.0.1` のみにバインドされ、外部公開は想定していません。`--unsafe-expose` で非 loopback に公開できますが、隔離された検証環境に限定してください。
+`apcli preview` は既定で `127.0.0.1` のみにバインドされ、外部公開は想定していません。`--unsafe-expose` で非 loopback に公開しますが、隔離された検証環境に限定してください。
 :::
 
 ### 再利用性と拡張
 
-新しいデータセット（例: **別の府県の手続き調査**）は、`datasets/` に **YAML 定義と Parquet を置くだけで**、MCP サーバー側のコード変更なしで自動的に認識されます。
+新しいデータセット（例: **別の府県の手続き調査**）は、`datasets/` に **YAML 定義と Parquet を置くだけで**、MCP サーバー側のコード変更なしで自動的に認識します。
 
 ```bash
 # CSV から YAML テンプレートと Parquet を生成
@@ -221,7 +221,7 @@ apcli list -q 手続     # データセット一覧をキーワードで絞り�
 apcli query my-dataset --limit 5   # 追加したデータセットを検索
 ```
 
-Quarto 側は同じテンプレートを流用でき、`*.qmd` 内のデータセット ID と分析ロジックだけ差し替えれば、別データセット向けのレポートを作成できます。
+Quarto 側は同じテンプレートを流用でき、`*.qmd` 内のデータセット ID と分析ロジックだけ差し替えれば、別データセット向けのレポートを作成します。
 
 ## まとめ
 

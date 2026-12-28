@@ -14,7 +14,7 @@ description: "quarto-dsh のインストールとセットアップ"
 ::: {.callout-note}
 ## Quarto のインストール（macOS）
 
-`brew install quarto` で導入できます。他の OS は [Quarto 公式](https://quarto.org/docs/get-started/) を参照してください。
+`brew install quarto` で導入します。他の OS は [Quarto 公式](https://quarto.org/docs/get-started/) を参照してください。
 :::
 
 ## リポジトリを取得する
@@ -44,7 +44,7 @@ pnpm exec tsx src/cli/index.ts help
 ::: {.callout-tip}
 ## ビルド済みの CLI
 
-`pnpm build` 後は `lib/` 以下にコンパイルされるため、`node lib/cli/index.js` でも実行できます。npm の `bin` に登録済みです（`quarto-dsh` / `quarto-dsh-lsp`）。
+`pnpm build` 後は `lib/` 以下にコンパイルするため、`node lib/cli/index.js` でも実行します。npm の `bin` に登録済みです（`quarto-dsh` / `quarto-dsh-lsp`）。
 :::
 
 ## テスト

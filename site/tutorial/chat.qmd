@@ -16,7 +16,7 @@ export DEEPSEEK_API_KEY=sk-...
 ::: {.callout-note}
 ## モデル
 
-既定は `deepseek-chat` です。`DEEPSEEK_BASE_URL` でエンドポイントを変更できます。
+既定は `deepseek-chat` です。`DEEPSEEK_BASE_URL` でエンドポイントを変更します。
 :::
 
 ## 使い方
@@ -40,7 +40,7 @@ step 3: quarto-lint を再実行 → OK
 
 ## セッションログ
 
-各 step とツール実行は append-only のセッションログ（JSONL）に記録されます。`src/core/agent.ts` の `runAgent` がこれを担当します。
+各 step とツール実行は append-only のセッションログ（JSONL）に記録します。`src/core/agent.ts` の `runAgent` がこれを担当します。
 
 ## 関連
 

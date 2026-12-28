@@ -5,7 +5,7 @@ description: "ブラウザで lint / scan / render / chat を操作する"
 
 ## 概要
 
-`quarto-dsh web` は、依存ゼロの Node HTTP サーバーで単一 HTML の UI を配信します。ブラウザから lint / scan / render / preview / chat を操作できます。
+`quarto-dsh web` は、依存ゼロの Node HTTP サーバーで単一 HTML の UI を配信します。ブラウザから lint / scan / render / preview / chat を操作します。
 
 ## 起動
 
@@ -13,7 +13,7 @@ description: "ブラウザで lint / scan / render / chat を操作する"
 quarto-dsh web
 ```
 
-`http://127.0.0.1:3080` で開きます。ポートは `--port` で変更できます。
+`http://127.0.0.1:3080` で開きます。ポートは `--port` で変更します。
 
 ```bash
 quarto-dsh web --port 4200

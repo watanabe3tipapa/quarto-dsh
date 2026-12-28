@@ -21,7 +21,7 @@ quarto-dsh は、その Quarto プロジェクトの **編集・レンダリン�
 
 ### 1. 執筆時の記法チェック
 
-okf-seedling の概念バンドル（`concepts/*.qmd`）は、`concepts/` ディレクトリと `tools/okf-types.json` にレジストリが置かれています。本文を書いたら `quarto-dsh scan` で callout 型・チャンクオプション・相互参照・Div の開閉を検査できます。
+okf-seedling の概念バンドル（`concepts/*.qmd`）は、`concepts/` ディレクトリと `tools/okf-types.json` にレジストリが置かれています。本文を書いたら `quarto-dsh scan` で callout 型・チャンクオプション・相互参照・Div の開閉を検査します。
 
 ```bash
 quarto-dsh scan concepts/playbook.qmd
@@ -29,7 +29,7 @@ quarto-dsh scan concepts/playbook.qmd
 
 ### 2. 設定の正確性を保証
 
-okf-seedling は `_quarto.yml` で二系統出力の設定を行います。誤ったキーが混入するとビルドに悩まされますが、`quarto-dsh lint` が実在キーだけを検証して誤記を即座に指摘します。
+okf-seedling は `_quarto.yml` で二系統出力の設定を行います。誤ったキーが混入するとビルドで困りますが、`quarto-dsh lint` が実在キーだけを検証して誤記を即座に指摘します。
 
 ```bash
 quarto-dsh lint
@@ -42,7 +42,7 @@ quarto-dsh lint
 
 ### 4. LLM エージェントによる支援
 
-`quarto-dsh chat` は DeepSeek エージェントが lint / scan / render を組み合わせてタスクを遂行します。okf-seedling の概念を書き足す際の下書き・検証・修正を依頼できます。
+`quarto-dsh chat` は DeepSeek エージェントが lint / scan / render を組み合わせてタスクを遂行します。okf-seedling の概念を書き足す際の下書き・検証・修正を依頼します。
 
 ```bash
 export DEEPSEEK_API_KEY=sk-...

@@ -55,14 +55,14 @@ vim.api.nvim_create_autocmd("FileType", {
 ::: {.callout-tip}
 ## 実行
 
-ビルド後は `quarto-dsh-lsp` が `bin` に登録されます。
+ビルド後は `quarto-dsh-lsp` を `bin` に登録します。
 
 ```bash
 pnpm build
 quarto-dsh-lsp
 ```
 
-手動テスト: initialize リクエストをパイプで送信できます。
+手動テスト: initialize リクエストをパイプで送信します。
 :::
 
 ## 関連
