@@ -47,7 +47,7 @@ Quarto の設定キーや記法は公式仕様がある一方で、ネット上�
 | Node.js | >= 20 | `node --version` |
 | pnpm | 任意 | `pnpm --version` |
 
-（注）macOS では `brew install quarto` で Quarto を入手できます（公式手順を参照してください）。
+（注）macOS では `brew install quarto` で Quarto を入手します（公式手順を参照してください）。
 
 取得とビルド
 
